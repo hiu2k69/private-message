@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#14080d">
+<meta name="theme-color" content="#0068ff">
+<script>try{document.documentElement.dataset.skin=JSON.parse(localStorage.getItem("vibe_skin"))||"zalo"}catch(e){document.documentElement.dataset.skin="zalo"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -148,9 +149,112 @@ body{background:var(--bg);color:#fff;height:100dvh;overflow:hidden;display:flex;
 .fire{display:inline-flex;align-items:center;gap:2px;margin-left:8px;padding:1px 9px;border-radius:12px;background:linear-gradient(135deg,#ff9a1f,#ff3d00);font-size:12px;font-weight:800;color:#fff;vertical-align:middle;box-shadow:0 0 12px #ff6a0088;animation:flame 1.6s ease-in-out infinite}
 .fire[hidden]{display:none}
 .fire.sm{margin-left:6px;padding:0 6px;font-size:10px}
+.fire.f5{background:linear-gradient(135deg,#ff6a00,#e60023)}
+.fire.f10{background:linear-gradient(135deg,#ffd166,#ff9a1f);color:#4a2500}
+.fire.f20{background:linear-gradient(135deg,#ff7ad9,#ff3d6e)}
+.fire.f30{background:linear-gradient(135deg,#7df9ff,#2e8bff);color:#00203d;box-shadow:0 0 14px #2e8bffaa}
+.fire.f50{background:linear-gradient(90deg,#ff4d5e,#ffd166,#2ee59d,#4facfe,#b388ff,#ff4d5e);background-size:200% 100%;color:#fff;animation:rainbow 2s linear infinite,flame 1.6s ease-in-out infinite}
+.fire.f75{background:linear-gradient(135deg,#fff,#9fb4d6);color:#1d2b44;box-shadow:0 0 14px #dfe9ffaa}
+.fire.f100{background:linear-gradient(135deg,#fff3b0,#ffc300 50%,#ff8c00);color:#4a2500;box-shadow:0 0 16px #ffc300bb}
+.fire.f150{background:linear-gradient(135deg,#2ee59d,#00a884);color:#00281d;box-shadow:0 0 16px #2ee59dbb}
+.fire.f200{background:linear-gradient(135deg,#ff4d5e,#c1002a);box-shadow:0 0 16px #ff0844bb}
+.fire.f300{background:linear-gradient(135deg,#a64dff,#4b00b3);box-shadow:0 0 16px #a64dffbb}
+.fire.f365{background:linear-gradient(90deg,#ffd166,#fff3b0,#ffc300,#ff8c00,#ffd166);background-size:200% 100%;color:#4a2500;animation:rainbow 2s linear infinite,flame 1.6s ease-in-out infinite}
+.fire.f500{background:linear-gradient(90deg,#7df9ff,#fff,#b3e5ff,#7df9ff);background-size:200% 100%;color:#00324a;animation:rainbow 2s linear infinite,flame 1.6s ease-in-out infinite}
+.fire.f1000{background:linear-gradient(90deg,#ff4d5e,#ffd166,#2ee59d,#4facfe,#b388ff,#ff4d5e);background-size:200% 100%;color:#fff;border:1px solid #fff;animation:rainbow 1s linear infinite,flame 1.2s ease-in-out infinite}
 .fire.risk{background:#3a2a2a;color:#ffb199;box-shadow:none;animation:none;border:1px dashed #ff7a4d}
 @keyframes flame{50%{box-shadow:0 0 20px #ff6a00cc;transform:scale(1.07)}}
 .firebar{display:none;padding:7px 16px;font-size:12px;text-align:center;color:#ffd9b3;background:linear-gradient(90deg,#ff3d0026,#ff9a1f26);border-bottom:1px solid #ff7a4d44}
+/* Hiệu ứng đạt mốc chuỗi lửa */
+.msBanner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:260;pointer-events:none;text-align:center;animation:msPop 3.4s cubic-bezier(.2,1.3,.3,1) forwards}
+.msBanner .n{font-size:clamp(72px,26vw,140px);font-weight:800;line-height:1;background:linear-gradient(180deg,#fff7b0,#ff9a1f 55%,#ff3d00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #ff6a00)}
+.msBanner .l{font-weight:800;letter-spacing:.12em;font-size:clamp(13px,4vw,18px);color:#fff;text-shadow:0 0 12px #ff6a00}
+.msBanner .s{margin-top:6px;font-size:clamp(12px,3.6vw,16px);color:#ffd9b3}
+.msBanner.t10 .n{background-image:linear-gradient(180deg,#fff,#ffd166 55%,#ff9a1f)}
+.msBanner.t20 .n{background-image:linear-gradient(180deg,#fff,#ff7ad9 55%,#ff3d6e)}
+.msBanner.t30 .n{background-image:linear-gradient(180deg,#fff,#7df9ff 55%,#2e8bff)}
+.msBanner.t50 .n{background-image:linear-gradient(90deg,#ff4d5e,#ffd166,#2ee59d,#4facfe,#b388ff,#ff4d5e);background-size:200% 100%;animation:rainbow 1.6s linear infinite}
+@keyframes msPop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}12%{transform:translate(-50%,-50%) scale(1.15);opacity:1}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-62%) scale(1.05);opacity:0}}
+@keyframes rainbow{to{background-position:200% 0}}
+body.fireGlow::after{content:"";position:fixed;inset:0;z-index:255;pointer-events:none;box-shadow:inset 0 0 90px 20px var(--gc,#ff3d00aa);animation:glowEdge 2.8s ease-out forwards}
+@keyframes glowEdge{to{opacity:0}}
+/* Mốc cao: banner riêng từng bậc + rung màn hình */
+.msBanner .ico{font-size:clamp(40px,12vw,64px);line-height:1;margin-bottom:4px;animation:bob 1.6s ease-in-out infinite}
+.msBanner.t75 .n{background-image:linear-gradient(180deg,#fff,#dfe9ff 55%,#9fb4d6)}
+.msBanner.t100 .n{background-image:linear-gradient(180deg,#fffbe0,#ffc300 50%,#ff8c00)}
+.msBanner.t150 .n{background-image:linear-gradient(180deg,#eafff6,#2ee59d 55%,#00a884)}
+.msBanner.t200 .n{background-image:linear-gradient(180deg,#fff0f0,#ff4d5e 50%,#c1002a)}
+.msBanner.t300 .n{background-image:linear-gradient(180deg,#f3e6ff,#a64dff 50%,#4b00b3)}
+.msBanner.t365 .n{background-image:linear-gradient(90deg,#ffd166,#fff3b0,#ffc300,#ff8c00,#ffd166);background-size:200% 100%;animation:rainbow 1.6s linear infinite}
+.msBanner.t500 .n{background-image:linear-gradient(90deg,#7df9ff,#fff,#b3e5ff,#7df9ff);background-size:200% 100%;animation:rainbow 1.6s linear infinite}
+.msBanner.t1000 .n{background-image:linear-gradient(90deg,#ff4d5e,#ffd166,#2ee59d,#4facfe,#b388ff,#ff4d5e);background-size:200% 100%;animation:rainbow .9s linear infinite;filter:drop-shadow(0 0 36px #ff4d5e)}
+body.shake .app-shell{animation:shake .5s}
+@keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,2px)}}
+/* Danh sách chat: màu tin cuối (mặc định = giao diện Giáng sinh tối) */
+.lm{color:#888}.lm.un{color:#fff}
+/* ===== Giao diện KÍN ĐÁO kiểu Zalo: nền sáng, xanh dương, không hiệu ứng ===== */
+html[data-skin=zalo]{--primary:#0068ff;--accent:#0068ff;--bg:#dfe5ec;--glass:#fff;--border:#e4e8ec;color-scheme:light}
+html[data-skin=zalo] body{background:#dfe5ec;color:#081c36}
+html[data-skin=zalo] .universe,html[data-skin=zalo] .lights,html[data-skin=zalo] .bell,html[data-skin=zalo] #snow,html[data-skin=zalo] #sleigh,html[data-skin=zalo] .shoot,html[data-skin=zalo] .xm,html[data-skin=zalo] #xmasSub,html[data-skin=zalo] #snowBtn,html[data-skin=zalo] #eye{display:none!important}
+html[data-skin=zalo] #pageInbox::after,html[data-skin=zalo] body.fireGlow::after{display:none}
+html[data-skin=zalo] .logo .h,html[data-skin=zalo] .logo .w,html[data-skin=zalo] .logo .s{display:none}
+html[data-skin=zalo] .app-shell{background:#fff;box-shadow:0 0 40px #0002;border-color:var(--border)}
+html[data-skin=zalo] .page{background:#fff}
+html[data-skin=zalo] #pageChat{background:#e2e9f1}
+html[data-skin=zalo] #pageSettings{background:#f4f5f7}
+html[data-skin=zalo] #pageAuth{background:#e9edf2}
+html[data-skin=zalo] #pageAuth h1{margin-bottom:20px!important}
+html[data-skin=zalo] .header{background:var(--primary);color:#fff;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-skin=zalo] .header.lift{box-shadow:0 2px 8px #0003}
+html[data-skin=zalo] .header .av{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);box-shadow:none}
+html[data-skin=zalo] .header .net{color:#c9f7d6}
+html[data-skin=zalo] .header .net.gray{color:#dbe6ff}
+html[data-skin=zalo] .header .net.off{color:#ffd0d0}
+html[data-skin=zalo] .header .ic[onclick^=logout]{color:#fff!important}
+html[data-skin=zalo] .ib{border-bottom:1px solid #f0f2f5}
+html[data-skin=zalo] .ib:hover{background:#f5f7fa}
+html[data-skin=zalo] .ib:active{background:#eaeef3}
+html[data-skin=zalo] .ib .av{background:#e5efff;border:0;box-shadow:none}
+html[data-skin=zalo] .lm{color:#7589a3}
+html[data-skin=zalo] .lm.un{color:#081c36;font-weight:700}
+html[data-skin=zalo] .dot{background:#ff3b30;box-shadow:none;animation:none;width:9px;height:9px}
+html[data-skin=zalo] .empty{color:#7589a3}
+html[data-skin=zalo] .sk{background:linear-gradient(90deg,#f0f2f5 25%,#e6e9ee 50%,#f0f2f5 75%);background-size:200% 100%}
+html[data-skin=zalo] .input-box{background:#eaedf0;border:1px solid transparent;color:#081c36}
+html[data-skin=zalo] .input-box::placeholder{color:#7589a3}
+html[data-skin=zalo] .input-box:focus{border-color:var(--primary);box-shadow:none;background:#fff}
+html[data-skin=zalo] .btn-glow{background:var(--primary);color:#fff}
+html[data-skin=zalo] .btn-glow:hover{box-shadow:none;filter:brightness(1.06)}
+html[data-skin=zalo] #btnNotif,html[data-skin=zalo] #btnNMode,html[data-skin=zalo] #btnSkin{background:#eaedf0!important;color:#081c36!important}
+html[data-skin=zalo] .glass-card{background:#fff;border:1px solid #e4e8ec;box-shadow:0 4px 20px #0001;color:#081c36;border-radius:20px}
+html[data-skin=zalo] .avp{background:#f0f2f5}
+html[data-skin=zalo] .avp.sel{background:#e5efff;border-color:var(--primary)}
+html[data-skin=zalo] .theme-dot.sel{border-color:#081c36}
+html[data-skin=zalo] .chat-scroll{background:#e2e9f1}
+html[data-skin=zalo] .bubble{box-shadow:0 1px 2px #0001;border-radius:14px;color:#081c36}
+html[data-skin=zalo] .b-me{background:color-mix(in srgb,var(--primary) 14%,#fff);color:#081c36}
+html[data-skin=zalo] .b-other{background:#fff;border:0}
+html[data-skin=zalo] .bubble.big{background:none;box-shadow:none;animation:none}
+html[data-skin=zalo] .meta{color:#6b7c93}
+html[data-skin=zalo] .meta b{color:var(--primary)}
+html[data-skin=zalo] .rc{background:#fff;color:#081c36}
+html[data-skin=zalo] .rc.mine{background:#e5efff;border-color:var(--primary)}
+html[data-skin=zalo] #rxPop,html[data-skin=zalo] #emojiPicker{background:#fff;border-color:#e4e8ec;box-shadow:0 6px 24px #0002}
+html[data-skin=zalo] #rxPop span.sel{background:#e5efff}
+html[data-skin=zalo] #fab{background:#fff;color:#081c36;box-shadow:0 2px 8px #0002}
+html[data-skin=zalo] .chat-footer{background:#fff;border-top:1px solid #e4e8ec;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-skin=zalo] .stage{background:#fff;border-top:1px solid #e4e8ec}
+html[data-skin=zalo] .tr-out{background:#f4f5f7;color:#415368;border-left-color:var(--primary)}
+html[data-skin=zalo] #toast{background:#fff;color:#081c36;border:1px solid #dfe3e8;box-shadow:0 6px 24px #0002;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-skin=zalo] #toast div div{color:#5a6b82!important}
+html[data-skin=zalo] .firebar{background:#fff4e5;color:#8a4b00;border-bottom:1px solid #ffe0b2}
+html[data-skin=zalo] .fire{background:#fff1e0!important;color:#c24a00!important;box-shadow:none!important;animation:none!important;border:0!important}
+html[data-skin=zalo] .fire.risk{background:#eef0f3!important;color:#7589a3!important;border:1px dashed #b0bccd!important}
+html[data-skin=zalo] #splash{background:var(--primary)}
+html[data-skin=zalo] #splash .welcome-text{color:#fff}
+html[data-skin=zalo] #splash .logo .b{fill:#fff}
+html[data-skin=zalo] #splash .logo .d{fill:var(--primary)}
+html[data-skin=zalo] #loader{background:#fffd}
 </style>
 </head>
 <body>
@@ -167,7 +271,7 @@ body{background:var(--bg);color:#fff;height:100dvh;overflow:hidden;display:flex;
     <div class="glass-card">
       <div class="logo bob" style="width:76px;height:76px;margin-bottom:8px"></div>
       <h1 style="font-size:clamp(24px,8vw,32px);margin-bottom:4px;color:var(--primary)">VibeChat</h1>
-      <p style="font-size:12px;color:#ccc;margin-bottom:20px">🎄 Giáng sinh an lành 🎁</p>
+      <p class="xm" style="font-size:12px;color:#ccc;margin-bottom:20px">🎄 Giáng sinh an lành 🎁</p>
       <input type="text" id="user" class="input-box" placeholder="Tên đăng nhập" autocomplete="username">
       <input type="password" id="pass" class="input-box" placeholder="Mật khẩu" autocomplete="current-password">
       <div id="regExtra" style="display:none;margin-bottom:15px">
@@ -189,6 +293,7 @@ body{background:var(--bg);color:#fff;height:100dvh;overflow:hidden;display:flex;
       <div id="themeDots" style="display:flex;justify-content:center;gap:12px;margin-bottom:20px"></div>
       <button class="btn-glow" id="btnNotif" onclick="askNotif()" style="margin-bottom:12px;background:#ffffff14;color:#fff">🔔 Bật thông báo</button>
       <button class="btn-glow" id="btnNMode" onclick="cycleNMode()" style="margin-bottom:12px;background:#ffffff14;color:#fff"></button>
+      <button class="btn-glow" id="btnSkin" onclick="toggleSkin()" style="margin-bottom:12px;background:#ffffff14;color:#fff"></button>
       <button class="btn-glow" onclick="updateProfile()">LƯU THAY ĐỔI</button>
     </div>
   </div>
@@ -228,13 +333,14 @@ body{background:var(--bg);color:#fff;height:100dvh;overflow:hidden;display:flex;
 <div id="loader">🎄 ĐANG KẾT NỐI...</div>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbxJc6xi2KYaAsQao1XyMGo6IcKiiQtm8cZZuGrGBXZOn5-y1yCOY710NR2cUkdSPFlN/exec";
+const API="https://script.google.com/macros/s/AKfycby8dyHes0oxcJjEJT835IyEWBfrtA0JpogxprBXxIXe4-SX1z7lkcaR3x4nTBANliUl/exec";
 const $=id=>document.getElementById(id), TITLE="VibeChat | AnhBaTalk";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const VI=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const EMO=/^(?:\p{Extended_Pictographic}[\ufe0f]*){1,3}$/u, EM1=/\p{Extended_Pictographic}/u;
+const skin=document.documentElement.dataset.skin||'zalo',CALM=skin==='zalo';   // CALM = giao diện kín đáo, tắt mọi hiệu ứng
 const SEEN=jget('vibe_seen',{}),FW=jget('vibe_fw',{});   // FW: ngày đã nhắc giữ chuỗi
 let SWR=null,comp=false,compEnd=0,nMode=jget('vibe_nmode','hide');   // nMode: full = hiện tên + nội dung, hide = chỉ báo có tin mới, off = tắt thông báo hệ thống   // trạng thái gõ tiếng Việt (IME / Vietkey / Unikey)
 let me=jget('vibe_cosmic_user',null), selectedAv="🤵", wake=()=>{}, loopId=0, boostUntil=0, soundOn=jget('vibe_snd',true), AC;
@@ -247,9 +353,11 @@ function makeIcon(n){
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
   x.fillStyle=primary();x.fill(new Path2D(P_BUB));
   x.fillStyle='#10151c';[22,32,42].forEach(cx=>{x.beginPath();x.arc(cx,30,3.5,0,7);x.fill()});
-  x.fillStyle='#e63946';x.fill(new Path2D(P_HAT));
-  x.strokeStyle='#fff';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(8,19);x.lineTo(35,14);x.stroke();
-  x.fillStyle='#fff';x.beginPath();x.arc(39,8,5,0,7);x.fill();
+  if(!CALM){   // nón ông già Noel chỉ có ở giao diện Giáng sinh
+    x.fillStyle='#e63946';x.fill(new Path2D(P_HAT));
+    x.strokeStyle='#fff';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(8,19);x.lineTo(35,14);x.stroke();
+    x.fillStyle='#fff';x.beginPath();x.arc(39,8,5,0,7);x.fill();
+  }
   if(n){x.fillStyle='#ff2d2d';x.beginPath();x.arc(46,46,17,0,7);x.fill();x.fillStyle='#fff';x.font='bold 24px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n>9?'9+':n,46,47)}
   return c.toDataURL();
 }
@@ -270,9 +378,9 @@ function refreshTab(){
   if(!me)return;
   const n=tabCount(),fk=n+'|'+primary();
   if(fk!==favKey){favKey=fk;$('fav').href=makeIcon(n)}
-  const mode=(n&&document.hidden?'f':'s')+n;if(mode===tabMode)return;tabMode=mode;
+  const mode=(n&&document.hidden&&!CALM?'f':'s')+n;if(mode===tabMode)return;tabMode=mode;
   clearInterval(flashT);flashT=0;
-  if(n&&document.hidden){let k=0;const set=()=>{document.title=k++%2?`🎄 ${TITLE}`:`💬 (${n}) Tin nhắn mới!`};set();flashT=setInterval(set,1200)}
+  if(n&&document.hidden&&!CALM){let k=0;const set=()=>{document.title=k++%2?`🎄 ${TITLE}`:`💬 (${n}) Tin nhắn mới!`};set();flashT=setInterval(set,1200)}
   else document.title=n?`(${n}) ${TITLE}`:TITLE;
 }
 
@@ -325,6 +433,7 @@ function ping(){   // tiếng chuông "ting-ting"
   navigator.vibrate&&navigator.vibrate(30);
 }
 function burst(e){
+  if(CALM)return;
   const f=document.createDocumentFragment();
   for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fx';s.textContent=e;
     s.style.cssText=`left:${8+Math.random()*84}%;--dx:${(Math.random()-.5)*140}px;font-size:${18+Math.random()*24}px;animation-delay:${Math.random()*.3}s`;
@@ -335,7 +444,7 @@ function burst(e){
 const FL=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.font='26px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('❄',16,17);return c})();
 const snow=(()=>{
   const c=$('snow'),x=c.getContext('2d');let W=0,H=0,fl=[],raf=0,wind=0,on=jget('vibe_snow',true);
-  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const calm=()=>CALM||matchMedia('(prefers-reduced-motion:reduce)').matches;
   function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
   function tick(){
     x.clearRect(0,0,W,H);wind+=.004;const w=Math.sin(wind)*.6;
@@ -375,7 +484,7 @@ function sleigh(){
 setInterval(()=>{if(Math.random()<.5)sleigh()},40000);
 /* Sao băng, pháo giấy Giáng sinh, đếm ngược ngày lễ */
 function shoot(){
-  if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(CALM||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const e=document.createElement('div');e.className='shoot';
   e.style.cssText=`top:${Math.random()*35}%;left:${30+Math.random()*60}%`;
   e.onanimationend=()=>e.remove();document.body.appendChild(e);
@@ -383,6 +492,7 @@ function shoot(){
 setInterval(()=>{if(Math.random()<.6)shoot()},12000);
 const XMAS=['🎄','🎁','⭐','❄️','🔔','🍪','✨'];
 function xmasBurst(){
+  if(CALM)return;
   const f=document.createDocumentFragment();
   for(let i=0;i<18;i++){const s=document.createElement('span');s.className='fx';s.textContent=XMAS[i%XMAS.length];s.style.cssText=`left:${5+Math.random()*90}%;--dx:${(Math.random()-.5)*160}px;font-size:${18+Math.random()*22}px;animation-delay:${Math.random()*.4}s`;s.onanimationend=()=>s.remove();f.appendChild(s)}
   $('fxLayer').appendChild(f);
@@ -441,16 +551,19 @@ function updNotifBtn(){
   b.textContent=!('Notification'in window)?'🚫 Trình duyệt không hỗ trợ':!window.isSecureContext?'🚫 Cần mở bằng https mới có thông báo':Notification.permission==='granted'?'✅ Thông báo đã bật':Notification.permission==='denied'?'🚫 Đã chặn (bật lại trong cài đặt trình duyệt)':'🔔 Bật thông báo';
 }
 function updNMode(){const b=$('btnNMode');if(b)b.textContent={full:'👁️ Thông báo: hiện tên + nội dung',hide:'🙈 Thông báo: ẩn nội dung (an toàn khi khóa màn hình)',off:'🔕 Thông báo hệ thống: tắt'}[nMode]}
+function updSkin(){const b=$('btnSkin');if(b)b.textContent=CALM?'🎨 Giao diện: Kín đáo (xanh trắng) · bấm để đổi sang Giáng sinh':'🎨 Giao diện: Giáng sinh · bấm để đổi sang Kín đáo'}
+function toggleSkin(){jset('vibe_skin',CALM?'xmas':'zalo');location.reload()}
 function cycleNMode(){nMode={hide:'full',full:'off',off:'hide'}[nMode]||'hide';jset('vibe_nmode',nMode);updNMode()}
 function askNotif(){if('Notification'in window)Notification.requestPermission().then(updNotifBtn);else updNotifBtn()}
 function toggleSound(){soundOn=!soundOn;jset('vibe_snd',soundOn);$('snd').textContent=soundOn?'🔔':'🔕'}
-const THEMES=['#ff4d5e','#2ee59d','#ffd166','#00f2fe','#b388ff'];
-function setTheme(c){document.documentElement.style.setProperty('--primary',c);jset('vibe_theme',c);document.querySelectorAll('.theme-dot').forEach(d=>d.classList.toggle('sel',d.dataset.c===c));refreshTab()}
+const THEMES=CALM?['#0068ff','#00a86b','#7b61ff','#f5a623','#546e7a']:['#ff4d5e','#2ee59d','#ffd166','#00f2fe','#b388ff'];
+function setTheme(c){document.documentElement.style.setProperty('--primary',c);jset('vibe_theme_'+skin,c);document.querySelectorAll('.theme-dot').forEach(d=>d.classList.toggle('sel',d.dataset.c===c));refreshTab()}
 
 /* ---- Khởi tạo ---- */
 const RX=['❤️','😂','😮','😢','👍','🔥'];
 window.onload=()=>{
   document.querySelectorAll('.logo').forEach(e=>e.innerHTML=LOGO);
+  document.querySelector('meta[name=theme-color]').content=CALM?'#0068ff':'#14080d';
   if('serviceWorker'in navigator){   // cần https; mở bằng file:// sẽ tự bỏ qua
     navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{SWR=r}).catch(()=>{});
     navigator.serviceWorker.addEventListener('message',e=>{const n=e.data&&e.data.open;if(n)openChat(n,(inboxData.find(c=>c.name===n)||{}).avatar||'')});
@@ -462,12 +575,12 @@ window.onload=()=>{
   const L=$('lights'),LC=['#ff4d5e','#2ee59d','#ffd166','#4facfe'];
   for(let i=0;i<14;i++){const b=document.createElement('i');b.style.cssText=`--c:${LC[i%4]};--dl:${(i%5)*.3}s`;L.appendChild(b)}
   const box=$('welcomeTxt');
-  Array.from("🎄 Merry Christmas · VibeChat | AnhBaTalk").forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=`${i*.03}s`;box.appendChild(s)});
+  Array.from(CALM?"VibeChat":"🎄 Merry Christmas · VibeChat | AnhBaTalk").forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=`${i*.03}s`;box.appendChild(s)});
   THEMES.forEach(c=>{const d=document.createElement('div');d.className='theme-dot';d.dataset.c=c;d.style.background=c;d.onclick=()=>setTheme(c);$('themeDots').appendChild(d)});
-  setTheme(jget('vibe_theme',THEMES[0]));updNotifBtn();updNMode();buildAv('avGridS');buildAv('avGridR');setAv(selectedAv);$('snd').textContent=soundOn?'🔔':'🔕';snow.sync();setTimeout(sleigh,4500);
+  setTheme(jget('vibe_theme_'+skin,THEMES[0]));updNotifBtn();updNMode();updSkin();buildAv('avGridS');buildAv('avGridR');setAv(selectedAv);$('snd').textContent=soundOn?'🔔':'🔕';snow.sync();setTimeout(sleigh,4500);
   if(me){syncMe();const c=jget('vibe_inbox',null);if(c)renderInbox(c);loadInbox().catch(()=>{});checkScript().then(warnScript)}
   setTimeout(()=>{$('eye').textContent="🎄"},1200);
-  setTimeout(()=>{$('splash').style.transform='translateY(-100%)';changePage(me?'inbox':'auth')},2000);
+  setTimeout(()=>{$('splash').style.transform='translateY(-100%)';changePage(me?'inbox':'auth')},CALM?900:2000);
   const em=$('emojiPicker');
   ['😊','😂','❤️','😍','👍','🔥','✨','😎','😭','🎅','🎄','🎁','⛄','🥳','😘','🙏','💯','😱','🤣','💎'].forEach(e=>{const s=document.createElement('span');s.textContent=e;s.onclick=()=>{$('msgInput').value+=e};em.appendChild(s)});
   /* Bảng chọn cảm xúc */
@@ -577,7 +690,7 @@ function renderInbox(data){
   const list=data.filter(c=>c.name!==me.name&&c.lastMsg&&String(c.name).toLowerCase().includes(q));
   const sig=JSON.stringify([list,seen,q]);if(sig===inboxSig)return;inboxSig=sig;
   refreshTab();
-  $('inboxList').innerHTML=list.length?list.map(c=>`<div class="ib" data-name="${esc(c.name)}" data-av="${esc(c.avatar||'')}"><div class="av">${esc(c.avatar||'👤')}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>${esc(c.name)}${c.fire?`<span class="fire sm${c.risk?' risk':''}">🔥${c.fire}${c.risk?'⏳':''}</span>`:''}</b><span style="font-size:10px;color:#888;flex:none">${esc(fmtTime(c.lastTs))}</span></div><p style="font-size:12px;color:${c.lastMsg!==seen[c.name]?'#fff':'#888'};margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pretty(c.lastMsg))}</p></div>${c.lastMsg!==seen[c.name]?'<span class="dot"></span>':''}</div>`).join(''):`<div class="empty"><div class="logo bob" style="width:60px;height:60px;margin-bottom:10px">${LOGO}</div><br>Chưa có cuộc trò chuyện nào.<br>Bấm ➕ để nhắn tin mới 🎁</div>`;
+  $('inboxList').innerHTML=list.length?list.map(c=>`<div class="ib" data-name="${esc(c.name)}" data-av="${esc(c.avatar||'')}"><div class="av">${esc(c.avatar||'👤')}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>${esc(c.name)}${c.fire?`<span class="fire sm f${fireTier(c.fire)}${c.risk?' risk':''}">🔥${c.fire}${c.risk?'⏳':''}</span>`:''}</b><span style="font-size:10px;color:#888;flex:none">${esc(fmtTime(c.lastTs))}</span></div><p class="lm${c.lastMsg!==seen[c.name]?' un':''}" style="font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pretty(c.lastMsg))}</p></div>${c.lastMsg!==seen[c.name]?'<span class="dot"></span>':''}</div>`).join(''):`<div class="empty"><div class="logo bob" style="width:60px;height:60px;margin-bottom:10px">${LOGO}</div><br>Chưa có cuộc trò chuyện nào.<br>Bấm ➕ để nhắn tin mới 🎁</div>`;
 }
 
 /* ---- Chat ---- */
@@ -606,20 +719,73 @@ function markRead(list){
   if(t>p.readSent){p.readSent=t;api({action:'read',user:me.name,peer:p.name}).catch(()=>{p.readSent=0})}
 }
 /* ---- Chuỗi lửa 🔥: cả hai nhắn mỗi ngày để giữ ---- */
-const FIRE_MILESTONES=[3,7,14,30,50,100,200,365];
+const FIRE_MILESTONES=[5,10,20,30,50,75,100,150,200,250,300,365,500,730,1000];
+const TIERS=[1000,500,365,300,200,150,100,75,50,30,20,10,5];
+const fireTier=c=>TIERS.find(t=>c>=t)||0;   // màu chip + màu số lớn đổi theo bậc
+const MS={   // t: lời chúc · l: dòng nhãn · i: biểu tượng lớn · e: mưa emoji · fw: số đợt pháo hoa · glow: viền sáng · shake: rung màn hình · long: kéo dài
+  5:{t:'Khởi động!',e:['🔥','✨'],fw:0,glow:''},
+  10:{t:'Lửa cháy rồi!',e:['🔥','🎉','✨'],fw:1,glow:''},
+  20:{t:'Bùng cháy!',e:['🔥','💥','🎉'],fw:2,glow:'#ff3d6eaa'},
+  30:{t:'Cả tháng bên nhau!',e:['🔥','⭐','🏅'],fw:3,glow:'#2e8bffaa'},
+  50:{t:'HUYỀN THOẠI!',e:['🔥','👑','💎','🎆'],fw:5,glow:'#b388ffaa'},
+  75:{t:'Bạch kim!',i:'🥈',e:['🔥','🥈','✨','💫'],fw:6,glow:'#dfe9ffaa'},
+  100:{t:'TRĂM NGÀY — VUA LỬA!',i:'👑',e:['👑','🔥','💰','🎆'],fw:7,glow:'#ffc300cc',shake:1},
+  150:{t:'Bất diệt!',i:'💚',e:['🔥','💚','🌟','🎇'],fw:7,glow:'#2ee59dcc',shake:1},
+  200:{t:'Hai trăm ngày huyền thoại!',i:'💥',e:['🔥','💥','❤️','🎆'],fw:8,glow:'#ff0844cc',shake:1},
+  250:{t:'Một phần tư nghìn ngày!',i:'🌟',e:['🔥','🌟','🎇','✨'],fw:8,glow:'#ffd166cc',shake:1},
+  300:{t:'Ba trăm ngày — Thiên hà!',i:'🌌',e:['🔥','🌌','💫','🎆'],fw:9,glow:'#a64dffcc',shake:1},
+  365:{t:'TRỌN MỘT NĂM BÊN NHAU!',l:'🎊 MỘT NĂM LIÊN TIẾP 🎊',i:'🎂',e:['🎂','🔥','🎊','🎆','👑'],fw:10,glow:'#ffd166dd',shake:1,long:1},
+  500:{t:'Nửa nghìn ngày!',i:'💎',e:['💎','🔥','✨','🎆'],fw:10,glow:'#7df9ffdd',shake:1,long:1},
+  730:{t:'HAI NĂM BÊN NHAU!',l:'🎊 HAI NĂM LIÊN TIẾP 🎊',i:'🏆',e:['🏆','🔥','🎊','🎆','👑'],fw:10,glow:'#ffd166dd',shake:1,long:1},
+  1000:{t:'NGÀN NGÀY — THẦN THOẠI!',l:'👑 NGÀN NGÀY 👑',i:'🏆',e:['🏆','👑','🔥','💎','🎆','🌈'],fw:12,glow:'#ff4d5edd',shake:1,long:1}
+};
+function fireworks(n){
+  const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:258;pointer-events:none';
+  const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),P=[],cols=['#ff4d5e','#ffd166','#2ee59d','#4facfe','#b388ff','#fff'];
+  document.body.appendChild(c);
+  const boom=()=>{const cx=W*(.2+Math.random()*.6),cy=H*(.12+Math.random()*.33),col=cols[Math.random()*cols.length|0];
+    for(let i=0;i<46;i++){const a=Math.PI*2*i/46,v=2+Math.random()*3.5;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}};
+  for(let i=0;i<n;i++)setTimeout(boom,i*380);
+  const end=Date.now()+n*380+1800;
+  (function f(){
+    x.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.99;p.l-=.012;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2,0,6.283);x.fill()}}
+    x.globalAlpha=1;
+    for(let i=P.length-1;i>=0;i--)if(P[i].l<=0)P.splice(i,1);
+    if(Date.now()<end||P.length)requestAnimationFrame(f);else c.remove();
+  })();
+}
+function milestone(c,name){
+  const k=fireTier(c),m=MS[c]||MS[k]||MS[50];
+  showInfo(`🔥 ${c} ngày liên tiếp!`,'🔥',`Bạn và ${name} đã giữ lửa ${c} ngày liền!`);
+  if(CALM)return;   // giao diện kín đáo: chỉ có thông báo nhỏ
+  ping();navigator.vibrate&&navigator.vibrate(k>=100?[80,40,80,40,80,40,200]:k>=30?[60,40,60,40,120]:[60]);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  m.e.forEach((e,i)=>setTimeout(()=>burst(e),i*250));
+  if(k>=20)xmasBurst();
+  if(m.fw)fireworks(m.fw);
+  const el=document.createElement('div'),dur=m.long?5.6:k>=75?4.6:3.4;
+  el.className='msBanner t'+k;el.style.animationDuration=dur+'s';
+  el.innerHTML=`${m.i?`<div class="ico">${m.i}</div>`:''}<div class="n">${c}</div><div class="l">${m.l||'🔥 NGÀY LIÊN TIẾP 🔥'}</div><div class="s">${esc(m.t)}</div>`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),dur*1000+200);
+  if(m.glow){document.body.style.setProperty('--gc',m.glow);document.body.classList.add('fireGlow');setTimeout(()=>document.body.classList.remove('fireGlow'),2900)}
+  if(m.shake){document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),600)}
+  if(m.long)setTimeout(()=>{burst('✨');burst('🎆');xmasBurst()},2400);   // đợt mưa thứ hai cho các mốc năm
+}
+window.testFire=c=>milestone(c||5,'bạn thử');   // xem thử: mở Console của trình duyệt rồi gõ testFire(5), testFire(10), testFire(20)...
 function applySt(st){
   if(!peer)return;
   const prev=peer.st;peer.st=st;
   const f=$('fire'),bar=$('fireBar'),n=peer.name;let msg='';
-  if(st.c>0){f.hidden=false;f.className='fire'+(st.risk?' risk':'');f.textContent='🔥 '+st.c+(st.risk?' ⏳':'');f.title=st.risk?'Chuỗi sắp mất: hai bạn cần nhắn tin trong hôm nay':'Chuỗi lửa: '+st.c+' ngày liên tiếp'}
+  if(st.c>0){f.hidden=false;f.className='fire f'+fireTier(st.c)+(st.risk?' risk':'');f.textContent='🔥 '+st.c+(st.risk?' ⏳':'');f.title=st.risk?'Chuỗi sắp mất: hai bạn cần nhắn tin trong hôm nay':'Chuỗi lửa: '+st.c+' ngày liên tiếp'}
   else f.hidden=true;
   if(st.risk)msg=st.me?`⏳ Chuỗi 🔥${st.c} ngày sắp mất — đang chờ ${n} nhắn hôm nay`:`⏳ Chuỗi 🔥${st.c} ngày sắp mất — nhắn tin hôm nay để giữ lửa!`;
   else if(st.c===0&&st.me&&!st.peer)msg=`🔥 Chờ ${n} nhắn lại hôm nay để bắt đầu chuỗi lửa`;
   else if(st.c===0&&!st.me&&st.peer)msg=`🔥 ${n} đã nhắn — nhắn lại hôm nay để bắt đầu chuỗi lửa!`;
   bar.textContent=msg;bar.style.display=msg?'block':'none';
   if(prev&&st.done&&st.c>0&&(!prev.done||st.c>prev.c)){   // vừa hoàn thành ngày hôm nay
-    burst('🔥');const big=FIRE_MILESTONES.includes(st.c);if(big)xmasBurst();
-    showInfo(big?`🔥 Mốc ${st.c} ngày liên tiếp!`:`🔥 Chuỗi lửa ${st.c} ngày!`,'🔥','Hai bạn đã nhắn cho nhau hôm nay — giữ lửa nhé!');
+    if(FIRE_MILESTONES.includes(st.c))milestone(st.c,n);
+    else{burst('🔥');showInfo(`🔥 Chuỗi lửa ${st.c} ngày!`,'🔥','Hai bạn đã nhắn cho nhau hôm nay — giữ lửa nhé!')}
   }
 }
 /* Gộp tin từ server vào danh sách đang có (giữ nguyên thứ tự, chỉ thêm tin mới + cập nhật cảm xúc) */

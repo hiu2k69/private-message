@@ -47,7 +47,8 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 | 🌐 快速翻译 | Dịch nhanh | 非越南语消息一键翻译成越南语 / Tin không phải tiếng Việt có nút dịch sang tiếng Việt |
 | ⌨️ 输入法兼容 | Gõ tiếng Việt an toàn | 兼容 Vietkey / Unikey,回车发送不丢字 / Enter gửi tin không bị lỗi với Vietkey / Unikey |
 | 📱 PWA | Cài như app | 可添加到主屏幕全屏运行 / Thêm vào màn hình chính, chạy toàn màn hình |
-| 🎄 圣诞主题 | Giao diện Giáng sinh | 下雪、驯鹿雪橇、彩灯、铃铛、流星、圣诞倒计时 / Tuyết rơi, xe tuần lộc, dây đèn, chuông, sao băng, đếm ngược Giáng sinh |
+| 🎨 低调主题(默认) | Giao diện kín đáo (mặc định) | 类似 Zalo 的蓝白浅色界面,无动画特效,不显眼 / Giao diện sáng xanh trắng kiểu Zalo, không hiệu ứng, ít gây chú ý |
+| 🎄 圣诞主题(可选) | Giao diện Giáng sinh (tùy chọn) | 下雪、驯鹿雪橇、彩灯、铃铛、流星、圣诞倒计时 / Tuyết rơi, xe tuần lộc, dây đèn, chuông, sao băng, đếm ngược Giáng sinh |
 
 ### 🔥 火花规则 / Quy tắc chuỗi lửa
 
@@ -57,6 +58,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 - 昨天已完成但今天还没完成时,火花进入"即将中断" ⏳ 状态。
 - 错过整整一天,火花归零,下次完成时从 🔥1 重新开始。
 - 图片算作消息;表情回应不算。
+- 达到 **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 天** 会触发庆祝特效:屏幕中央大数字、表情雨,10 天起有烟花,20 天起有边缘光晕和圣诞彩带,100 天起屏幕会震动,365 天及以上的年度里程碑特效持续更久;火花徽章的颜色也会随等级变化。
 
 **Tiếng Việt**
 - Một ngày (giờ Việt Nam) chỉ được tính khi **cả hai cùng nhắn ít nhất 1 tin**.
@@ -64,6 +66,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 - Hôm qua đã hoàn thành mà hôm nay chưa đủ thì chuỗi vào trạng thái **sắp mất** ⏳.
 - Bỏ lỡ cả một ngày thì chuỗi về 0, lần hoàn thành tiếp theo bắt đầu lại từ 🔥1.
 - Ảnh được tính là tin nhắn; thả cảm xúc thì không.
+- Đạt mốc **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 ngày** sẽ có hiệu ứng ăn mừng: số lớn giữa màn hình, mưa emoji, từ 10 ngày có pháo hoa, từ 20 ngày có viền sáng và pháo giấy Giáng sinh, từ 100 ngày màn hình rung nhẹ, các mốc năm (365, 730, 1000) hiệu ứng kéo dài hơn; màu chip 🔥 đổi theo bậc.
 
 ---
 
@@ -185,6 +188,7 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
   - 🔕 关闭系统通知
 - **❄️ 按钮**:开关下雪和驯鹿雪橇特效。
 - **主题颜色**:在设置页选择。
+- **界面主题**:设置页可在"低调(默认)"与"圣诞"之间切换,切换后页面会自动重新加载。低调主题下火花只显示小徽章和小提示,不会有烟花等特效。
 
 **Tiếng Việt**
 - **Đăng nhập / đăng ký:** nhập tên đăng nhập và mật khẩu. Nếu tên chưa tồn tại, bấm "Xác nhận" lần nữa và chọn avatar để đăng ký.
@@ -198,6 +202,7 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
   - 🔕 Tắt thông báo hệ thống
 - **Nút ❄️:** bật/tắt tuyết rơi và xe tuần lộc.
 - **Màu giao diện:** chọn trong Cài đặt.
+- **Kiểu giao diện:** trong Cài đặt có thể đổi giữa "Kín đáo" (mặc định) và "Giáng sinh", đổi xong trang tự tải lại. Ở giao diện Kín đáo chuỗi lửa chỉ hiện chip nhỏ và thông báo nhỏ, không có pháo hoa hay hiệu ứng nào.
 
 ---
 

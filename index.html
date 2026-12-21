@@ -255,6 +255,42 @@ html[data-skin=zalo] #splash .welcome-text{color:#fff}
 html[data-skin=zalo] #splash .logo .b{fill:#fff}
 html[data-skin=zalo] #splash .logo .d{fill:var(--primary)}
 html[data-skin=zalo] #loader{background:#fffd}
+/* Trả lời tin nhắn */
+.replybar{display:none;align-items:center;gap:10px;padding:8px 16px;border-left:3px solid var(--primary);background:rgba(255,255,255,.06);font-size:12px}
+.replybar b{color:var(--primary);display:block}
+.replybar div div{color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote{border-left:3px solid var(--primary);padding:3px 8px;margin-bottom:5px;border-radius:4px;background:rgba(255,255,255,.1);font-size:12px;cursor:pointer;max-width:100%}
+.b-me .quote{background:rgba(0,0,0,.1);border-left-color:#0006}
+.quote b{display:block;font-size:11px}
+.quote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
+.row.hl .bubble{animation:hl 1.4s}
+@keyframes hl{0%,60%{box-shadow:0 0 0 3px var(--primary)}}
+#rxPop .rp{font-size:20px;padding:2px 8px;border-left:1px solid var(--border);margin-left:4px}
+.amsg{font-size:12px;color:var(--primary);margin:-4px 0 10px}.amsg:empty{display:none}
+/* Khóa PIN */
+.lock{position:fixed;inset:0;z-index:9500;background:#14080d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lock .lt{font-weight:800;font-size:18px}
+.ld{display:flex;gap:14px;margin:6px 0}
+.ld i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:block}
+.ld i.on{background:#fff}
+.lmsg{min-height:18px;font-size:12px;color:#ffd0d0}
+.lpad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.lpad button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;font-weight:600;cursor:pointer}
+.lpad button:active{background:rgba(255,255,255,.3)}
+.lock.shake .ld{animation:shake .4s}
+html[data-skin=zalo] .lock{background:var(--primary)}
+html[data-skin=zalo] .lock .logo .b{fill:#fff}
+html[data-skin=zalo] .lock .logo .d{fill:var(--primary)}
+.lock .logo .b{fill:#fff}
+.lock .logo .d{fill:#14080d}
+html[data-skin=zalo] .replybar{background:#f4f5f7;border-top:1px solid #e4e8ec}
+html[data-skin=zalo] .replybar div div{color:#6b7c93}
+html[data-skin=zalo] .quote{background:rgba(0,0,0,.05)}
+html[data-skin=zalo] .b-me .quote{background:rgba(255,255,255,.55);border-left-color:var(--primary)}
+html[data-skin=zalo] #btnPin{background:#eaedf0!important;color:#081c36!important}
+/* Khôi phục chuỗi */
+.fbtn{margin-left:8px;border:0;border-radius:10px;padding:3px 10px;background:#ff7a18;color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+html[data-skin=zalo] .fbtn{background:var(--primary)}
 </style>
 </head>
 <body>
@@ -274,6 +310,7 @@ html[data-skin=zalo] #loader{background:#fffd}
       <p class="xm" style="font-size:12px;color:#ccc;margin-bottom:20px">🎄 Giáng sinh an lành 🎁</p>
       <input type="text" id="user" class="input-box" placeholder="Tên đăng nhập" autocomplete="username">
       <input type="password" id="pass" class="input-box" placeholder="Mật khẩu" autocomplete="current-password">
+      <p id="authMsg" class="amsg"></p>
       <div id="regExtra" style="display:none;margin-bottom:15px">
         <p style="font-size:11px;color:var(--primary);margin-bottom:8px">CHỌN ICON ĐẠI DIỆN:</p>
         <div class="av-grid" id="avGridR"></div>
@@ -294,6 +331,7 @@ html[data-skin=zalo] #loader{background:#fffd}
       <button class="btn-glow" id="btnNotif" onclick="askNotif()" style="margin-bottom:12px;background:#ffffff14;color:#fff">🔔 Bật thông báo</button>
       <button class="btn-glow" id="btnNMode" onclick="cycleNMode()" style="margin-bottom:12px;background:#ffffff14;color:#fff"></button>
       <button class="btn-glow" id="btnSkin" onclick="toggleSkin()" style="margin-bottom:12px;background:#ffffff14;color:#fff"></button>
+      <button class="btn-glow" id="btnPin" onclick="pinSetting()" style="margin-bottom:12px;background:#ffffff14;color:#fff"></button>
       <button class="btn-glow" onclick="updateProfile()">LƯU THAY ĐỔI</button>
     </div>
   </div>
@@ -321,6 +359,7 @@ html[data-skin=zalo] #loader{background:#fffd}
     <div id="chatBox" class="chat-scroll"></div>
     <button id="fab" onclick="toBottom()">⬇️</button>
     <div id="emojiPicker"></div>
+    <div id="replyBar" class="replybar"><div style="flex:1;min-width:0"><b id="rbName"></b><div id="rbText"></div></div><span class="ic" style="font-size:18px" onclick="clearReply()">✕</span></div>
     <div class="stage" id="imgStage"><img id="stageImg" alt=""><span style="flex:1;font-size:12px;color:#aaa">Ảnh sẽ được gửi cùng tin nhắn</span><span class="ic" style="font-size:20px" onclick="clearStage()">✕</span></div>
     <div class="chat-footer">
       <span class="ic" style="font-size:26px" onclick="toggleEmoji()">😊</span>
@@ -330,10 +369,11 @@ html[data-skin=zalo] #loader{background:#fffd}
     </div>
   </div>
 </div>
+<div id="lock" class="lock" style="display:none"><div class="logo" style="width:64px;height:64px"></div><div id="lockTitle" class="lt">Nhập mã PIN</div><div id="lockDots" class="ld"><i></i><i></i><i></i><i></i></div><div id="lockMsg" class="lmsg"></div><div id="lockPad" class="lpad"></div></div>
 <div id="loader">🎄 ĐANG KẾT NỐI...</div>
 
 <script>
-const API="https://script.google.com/macros/s/AKfycbzYiBHh2ISfCMKVfabdeHMUQ94jMekLiorAK1uS_kTDeXSU5JDkIHFBHSUKoKlcJhxZ/exec";
+const API="https://script.google.com/macros/s/AKfycby8dyHes0oxcJjEJT835IyEWBfrtA0JpogxprBXxIXe4-SX1z7lkcaR3x4nTBANliUl/exec";
 const $=id=>document.getElementById(id), TITLE="VibeChat | AnhBaTalk";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -342,6 +382,7 @@ const VI=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềế�
 const EMO=/^(?:\p{Extended_Pictographic}[\ufe0f]*){1,3}$/u, EM1=/\p{Extended_Pictographic}/u;
 const skin=document.documentElement.dataset.skin||'zalo',CALM=skin==='zalo';   // CALM = giao diện kín đáo, tắt mọi hiệu ứng
 const SEEN=jget('vibe_seen',{}),FW=jget('vibe_fw',{});   // FW: ngày đã nhắc giữ chuỗi
+const NAMES={},dname=n=>NAMES[n]||n;   // tên đăng nhập (cố định) -> tên hiển thị (đổi được)
 let SWR=null,comp=false,compEnd=0,nMode=jget('vibe_nmode','hide');   // nMode: full = hiện tên + nội dung, hide = chỉ báo có tin mới, off = tắt thông báo hệ thống   // trạng thái gõ tiếng Việt (IME / Vietkey / Unikey)
 let me=jget('vibe_cosmic_user',null), selectedAv="🤵", wake=()=>{}, loopId=0, boostUntil=0, soundOn=jget('vibe_snd',true), AC;
 
@@ -399,14 +440,18 @@ function showNet(){const n=$('net');n.classList.toggle('off',!netOk);n.classList
 const setNet=ok=>{netOk=ok;showNet()};
 /* Presence: tab đang mở & hiển thị mới tính là online (heartbeat 10s, server giữ 30s) */
 function beat(){if(me&&inChat)loadInbox().catch(()=>{})}   // đang trong chat vẫn biết có tin từ người khác (request rất nhẹ)
-const goOff=()=>{me&&fetch(API+'?'+new URLSearchParams({action:'offline',user:me.name}),{keepalive:true,mode:'no-cors'}).catch(()=>{})};
+const goOff=()=>{me&&fetch(API+'?'+new URLSearchParams({action:'offline',user:me.name,t:me.token||''}),{keepalive:true,mode:'no-cors'}).catch(()=>{})};
 setInterval(beat,10000);
 addEventListener('pagehide',goOff);
+let reloginAsked=false;
+function forceRelogin(msg){if(reloginAsked)return;reloginAsked=true;localStorage.removeItem('vibe_cosmic_user');alert(msg||'Phiên đăng nhập hết hạn, hãy đăng nhập lại');location.reload()}
 async function api(params,ms=8000){
+  const q=Object.assign({},params);if(me&&me.token){q.t=me.token;if(!q.user)q.user=me.name}   // mọi yêu cầu đều kèm token
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
-  try{const r=await fetch(API+'?'+new URLSearchParams(params),{signal:c.signal,cache:'no-store'});const d=await r.json();setNet(true);return d}
+  try{const r=await fetch(API+'?'+new URLSearchParams(q),{signal:c.signal,cache:'no-store'});const d=await r.json();setNet(true);if(d&&d.code==='auth'){forceRelogin(d.msg);throw new Error('auth')}return d}
   catch(e){setNet(false);throw e}finally{clearTimeout(t)}
 }
+async function post(body,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(body),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 const sleep=ms=>new Promise(r=>{const t=setTimeout(r,ms);wake=()=>{clearTimeout(t);r()}});
 let errN=0;
 function startLoop(fn,fast,slow){
@@ -420,8 +465,8 @@ function startLoop(fn,fast,slow){
 const stopLoop=()=>{loopId++;wake()};
 /* Một bộ xử lý duy nhất cho việc ẩn/hiện tab */
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)goOff();
-  else{beat();wake();if(inChat&&nearBottom())unread=0}
+  if(document.hidden){goOff();hiddenAt=Date.now()}
+  else{beat();wake();if(inChat&&nearBottom())unread=0;if(PIN&&hiddenAt&&Date.now()-hiddenAt>30000)lockApp()}
   snow.sync();updUnread();
 });
 addEventListener('online',()=>wake());
@@ -505,7 +550,7 @@ function countdown(){
 /* ---- Kiểm tra script Google đã là bản mới chưa (v3: ảnh, v6: reaction + đã xem) ---- */
 let scriptV=null;
 function checkScript(){return fetch(API+'?action=version&_='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{scriptV=(d&&d.v)||0}).catch(()=>{})}
-function warnScript(){if(scriptV!==null&&scriptV<7)showErr('Script Google chưa phải bản mới nhất (v7) nên gửi tin dễ lỗi/chậm. Dán Code.gs mới → chạy setup → Triển khai Phiên bản mới.',14000)}
+function warnScript(){if(scriptV!==null&&scriptV<9)showErr('Script Google chưa phải bản mới nhất (v9) nên gửi tin dễ lỗi/chậm. Dán Code.gs mới → chạy setup → Triển khai Phiên bản mới.',14000)}
 /* ---- Hình ảnh: nén bằng canvas, server lưu vào Drive, tin nhắn chỉ chứa [img]ID ---- */
 const IMG=/^\[img\]/,pretty=m=>IMG.test(String(m))?'📷 Hình ảnh':m;
 let staged=null;
@@ -529,7 +574,7 @@ function openLb(src){$('lbImg').src=src;$('lb').style.display='grid'}
 /* ---- Thông báo: toast ở góc dưới + thông báo hệ thống khi tab bị ẩn ---- */
 let toastT;
 function showToast(n,av,t){
-  const el=$('toast');el.innerHTML=`<div class="av" style="width:40px;height:40px;flex:none">${esc(av||'👤')}</div><div style="min-width:0"><b>${esc(n)}</b><div style="font-size:13px;color:#ccc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t)}</div></div>`;
+  const el=$('toast');el.innerHTML=`<div class="av" style="width:40px;height:40px;flex:none">${esc(av||'👤')}</div><div style="min-width:0"><b>${esc(dname(n))}</b><div style="font-size:13px;color:#ccc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t)}</div></div>`;
   el.style.display='flex';el.style.animation='none';void el.offsetWidth;el.style.animation='';
   el.onclick=()=>{el.style.display='none';openChat(n,av||'')};
   clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',5000);
@@ -540,7 +585,7 @@ function notifyMsg(name,av,text){
     if('Notification'in window&&Notification.permission==='granted')try{
       if(nMode==='off')return;
       const hide=nMode==='hide';
-      const t=hide?'💬 VibeChat':'💬 '+name,o={body:hide?'Bạn có tin nhắn mới':text,tag:hide?'vibe':'vibe_'+name,renotify:true,icon:makeIcon(0),data:{name,av}};
+      const t=hide?'💬 VibeChat':'💬 '+dname(name),o={body:hide?'Bạn có tin nhắn mới':text,tag:hide?'vibe':'vibe_'+name,renotify:true,icon:makeIcon(0),data:{name,av}};
       if(SWR)SWR.showNotification(t,o);   // điện thoại (iPhone/Android) chỉ cho hiện thông báo qua service worker
       else{const n=new Notification(t,o);n.onclick=()=>{window.focus();openChat(name,av||'');n.close()}}
     }catch{}
@@ -551,6 +596,40 @@ function updNotifBtn(){
   b.textContent=!('Notification'in window)?'🚫 Trình duyệt không hỗ trợ':!window.isSecureContext?'🚫 Cần mở bằng https mới có thông báo':Notification.permission==='granted'?'✅ Thông báo đã bật':Notification.permission==='denied'?'🚫 Đã chặn (bật lại trong cài đặt trình duyệt)':'🔔 Bật thông báo';
 }
 function updNMode(){const b=$('btnNMode');if(b)b.textContent={full:'👁️ Thông báo: hiện tên + nội dung',hide:'🙈 Thông báo: ẩn nội dung (an toàn khi khóa màn hình)',off:'🔕 Thông báo hệ thống: tắt'}[nMode]}
+/* ---- Khóa app bằng mã PIN 4 số (chỉ trên máy này, để người khác không xem lén được) ---- */
+let PIN=jget('vibe_pin',null),LOCKED=false,lockMode='',lockBuf='',lockTmp='',lockFails=0,lockUntil=0,hiddenAt=0;
+const pinHash=async(pin,salt)=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let h=5381;const t=salt+':'+pin;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return'f'+h}};
+function lockUI(title,msg){$('lockTitle').textContent=title;$('lockMsg').textContent=msg||'';[...$('lockDots').children].forEach((d,i)=>d.classList.toggle('on',i<lockBuf.length))}
+const LTITLE={unlock:'Nhập mã PIN để mở',set1:'Đặt mã PIN (4 số)',set2:'Nhập lại mã PIN',off:'Nhập PIN để tắt khóa'};
+function showLock(mode){lockMode=mode;lockBuf='';lockTmp='';LOCKED=true;$('lock').style.display='flex';$('lockCancel').style.visibility=mode==='unlock'?'hidden':'visible';lockUI(LTITLE[mode],'')}
+function hideLock(){$('lock').style.display='none';LOCKED=false;lockBuf='';wake()}
+function lockApp(){if(PIN&&me&&!LOCKED)showLock('unlock')}
+async function pinKey(k){
+  if(!LOCKED)return;
+  if(k==='del'){lockBuf=lockBuf.slice(0,-1);return lockUI(LTITLE[lockMode],'')}
+  if(lockBuf.length>=4)return;
+  if(Date.now()<lockUntil)return lockUI(LTITLE[lockMode],'Thử lại sau '+Math.ceil((lockUntil-Date.now())/1000)+' giây');
+  lockBuf+=k;lockUI(LTITLE[lockMode],'');
+  if(lockBuf.length<4)return;
+  const pin=lockBuf;
+  if(lockMode==='set1'){lockTmp=pin;lockBuf='';lockMode='set2';return lockUI(LTITLE.set2,'')}
+  if(lockMode==='set2'){
+    if(pin!==lockTmp){lockBuf='';lockMode='set1';return lockUI(LTITLE.set1,'Hai lần không khớp, nhập lại')}
+    const s=Math.random().toString(36).slice(2,10);PIN={s,h:await pinHash(pin,s)};jset('vibe_pin',PIN);hideLock();updPin();
+    return showInfo('🔒 Đã bật khóa PIN','🔒','App sẽ khóa khi bạn rời đi hơn 30 giây.');
+  }
+  if(await pinHash(pin,PIN.s)===PIN.h){
+    lockFails=0;
+    if(lockMode==='off'){PIN=null;localStorage.removeItem('vibe_pin');hideLock();updPin();showInfo('🔓 Đã tắt khóa PIN','🔓','')}else hideLock();
+    return;
+  }
+  lockBuf='';lockFails++;
+  const el=$('lock');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');navigator.vibrate&&navigator.vibrate(120);
+  if(lockFails>=5){lockUntil=Date.now()+30000;lockFails=0;lockUI(LTITLE[lockMode],'Sai 5 lần, thử lại sau 30 giây')}
+  else lockUI(LTITLE[lockMode],'Sai mã PIN ('+lockFails+'/5)');
+}
+function updPin(){const b=$('btnPin');if(b)b.textContent=PIN?'🔒 Khóa PIN: Bật · bấm để tắt':'🔓 Khóa PIN: Tắt · bấm để đặt mã 4 số'}
+function pinSetting(){showLock(PIN?'off':'set1')}
 function updSkin(){const b=$('btnSkin');if(b)b.textContent=CALM?'🎨 Giao diện: Kín đáo (xanh trắng) · bấm để đổi sang Giáng sinh':'🎨 Giao diện: Giáng sinh · bấm để đổi sang Kín đáo'}
 function toggleSkin(){jset('vibe_skin',CALM?'xmas':'zalo');location.reload()}
 function cycleNMode(){nMode={hide:'full',full:'off',off:'hide'}[nMode]||'hide';jset('vibe_nmode',nMode);updNMode()}
@@ -564,6 +643,16 @@ const RX=['❤️','😂','😮','😢','👍','🔥'];
 window.onload=()=>{
   document.querySelectorAll('.logo').forEach(e=>e.innerHTML=LOGO);
   document.querySelector('meta[name=theme-color]').content=CALM?'#0068ff':'#14080d';
+  if(me&&!me.token){localStorage.removeItem('vibe_cosmic_user');me=null;authMsg('Đã nâng cấp bảo mật: vui lòng đăng nhập lại (mật khẩu cũ vẫn dùng được).')}
+  if(me)NAMES[me.name]=me.dn||me.name;
+  $('user').addEventListener('input',()=>{regMode=false;$('regExtra').style.display='none';$('btnAuth').textContent='XÁC NHẬN';authMsg('')});
+  $('pass').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth()});
+  /* Bàn phím số cho màn hình khóa PIN */
+  const pad=$('lockPad');['1','2','3','4','5','6','7','8','9','x','0','del'].forEach(k=>{const b=document.createElement('button');b.type='button';
+    if(k==='x'){b.id='lockCancel';b.textContent='✕';b.onclick=()=>{if(lockMode!=='unlock')hideLock()}}
+    else{b.textContent=k==='del'?'⌫':k;b.onclick=()=>pinKey(k)}pad.appendChild(b)});
+  document.addEventListener('keydown',e=>{if(!LOCKED)return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del');else if(e.key==='Escape'&&lockMode!=='unlock')hideLock()});
+  if(PIN&&me)showLock('unlock');
   if('serviceWorker'in navigator){   // cần https; mở bằng file:// sẽ tự bỏ qua
     navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{SWR=r}).catch(()=>{});
     navigator.serviceWorker.addEventListener('message',e=>{const n=e.data&&e.data.open;if(n)openChat(n,(inboxData.find(c=>c.name===n)||{}).avatar||'')});
@@ -577,7 +666,7 @@ window.onload=()=>{
   const box=$('welcomeTxt');
   Array.from(CALM?"VibeChat":"🎄 Merry Christmas · VibeChat | AnhBaTalk").forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=`${i*.03}s`;box.appendChild(s)});
   THEMES.forEach(c=>{const d=document.createElement('div');d.className='theme-dot';d.dataset.c=c;d.style.background=c;d.onclick=()=>setTheme(c);$('themeDots').appendChild(d)});
-  setTheme(jget('vibe_theme_'+skin,THEMES[0]));updNotifBtn();updNMode();updSkin();buildAv('avGridS');buildAv('avGridR');setAv(selectedAv);$('snd').textContent=soundOn?'🔔':'🔕';snow.sync();setTimeout(sleigh,4500);
+  setTheme(jget('vibe_theme_'+skin,THEMES[0]));updNotifBtn();updNMode();updSkin();updPin();buildAv('avGridS');buildAv('avGridR');setAv(selectedAv);$('snd').textContent=soundOn?'🔔':'🔕';snow.sync();setTimeout(sleigh,4500);
   if(me){syncMe();const c=jget('vibe_inbox',null);if(c)renderInbox(c);loadInbox().catch(()=>{});checkScript().then(warnScript)}
   setTimeout(()=>{$('eye').textContent="🎄"},1200);
   setTimeout(()=>{$('splash').style.transform='translateY(-100%)';changePage(me?'inbox':'auth')},CALM?900:2000);
@@ -585,6 +674,7 @@ window.onload=()=>{
   ['😊','😂','❤️','😍','👍','🔥','✨','😎','😭','🎅','🎄','🎁','⛄','🥳','😘','🙏','💯','😱','🤣','💎'].forEach(e=>{const s=document.createElement('span');s.textContent=e;s.onclick=()=>{$('msgInput').value+=e};em.appendChild(s)});
   /* Bảng chọn cảm xúc */
   RX.forEach(e=>{const s=document.createElement('span');s.textContent=e;s.dataset.e=e;s.onclick=()=>{if(popTs)react(popTs,e)};$('rxPop').appendChild(s)});
+  const rp=document.createElement('span');rp.className='rp';rp.textContent='↩';rp.title='Trả lời';rp.onclick=()=>{if(popTs)startReply(popTs)};$('rxPop').appendChild(rp);
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('#rxPop'))closePop()});
   const mi=$('msgInput');
   mi.addEventListener('compositionstart',()=>{comp=true});
@@ -599,8 +689,9 @@ window.onload=()=>{
   $('btnSend').addEventListener('click',sendMsg);
   const cb=$('chatBox');
   cb.addEventListener('click',e=>{
-    const t=e.target;
-    if(t.classList.contains('tr-btn'))doTrans(t);
+    const t=e.target,qe=t.closest('.quote');
+    if(qe)jumpTo(qe.dataset.qts);
+    else if(t.classList.contains('tr-btn'))doTrans(t);
     else if(t.classList.contains('rc')){const ts=t.closest('.row').dataset.ts;if(ts)react(ts,t.dataset.e)}
     else if(t.classList.contains('rbtn')){const b=t.closest('.bw').querySelector('.bubble');openPop(b)}
     else if(t.classList.contains('pic')&&t.src&&Date.now()-popAt>700)openLb((t.src.startsWith('http')?t.src.replace('w800','w1600'):t.src));
@@ -631,25 +722,28 @@ function changePage(id){
 }
 
 /* ---- Đăng nhập / hồ sơ ---- */
+let regMode=false;
+const authMsg=t=>{$('authMsg').textContent=t||''};
 async function handleAuth(){
-  const u=$('user').value.trim(),p=$('pass').value;if(!u||!p)return;
-  $('loader').style.display='grid';
+  const u=$('user').value.trim(),p=$('pass').value;
+  if(!u||!p)return authMsg('Nhập tên đăng nhập và mật khẩu');
+  $('loader').style.display='grid';authMsg('');
   try{
-    const d=await api({action:'login',user:u,pass:p},12000);
-    if(d.ok){me={name:u,avatar:d.avatar||"🤵"};return saveUser()}
-    $('loader').style.display='none';$('regExtra').style.display='block';
-    const b=$('btnAuth');
-    if(b.hasAttribute('data-reg')){
-      await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify({action:'send',from:u,to:'SYS',message:'JOIN',avatar:selectedAv})});
-      me={name:u,avatar:selectedAv};return saveUser();
-    }
-    b.setAttribute('data-reg','true');
-  }catch{$('loader').style.display='none';alert('Không kết nối được, thử lại nhé!')}
+    const d=await post({action:'login',user:u,pass:p,reg:regMode?1:0,avatar:selectedAv},20000);
+    $('loader').style.display='none';
+    if(d.ok){me={name:d.name,dn:d.dn,avatar:d.avatar||selectedAv,token:d.token};regMode=false;return saveUser()}
+    if(d.code==='nouser'){regMode=true;$('regExtra').style.display='block';$('btnAuth').textContent='ĐĂNG KÝ';return authMsg('Tài khoản chưa có. Chọn icon rồi bấm ĐĂNG KÝ để tạo mới.')}
+    authMsg(d.msg||'Đăng nhập thất bại');
+  }catch{$('loader').style.display='none';authMsg('Không kết nối được, thử lại nhé!')}
 }
 function saveUser(){jset('vibe_cosmic_user',me);syncMe();$('loader').style.display='none';changePage('inbox')}
-function syncMe(){$('myAv').textContent=me.avatar;$('myName').textContent=me.name}
-function updateProfile(){burst(selectedAv);const n=$('newName').value.trim();if(n)me.name=n;me.avatar=selectedAv;jset('vibe_cosmic_user',me);syncMe();changePage('inbox')}
-function logout(){localStorage.removeItem('vibe_cosmic_user');location.reload()}
+function syncMe(){$('myAv').textContent=me.avatar;$('myName').textContent=me.dn||me.name}
+function updateProfile(){   // đổi TÊN HIỂN THỊ + avatar; tên đăng nhập giữ nguyên nên không mất lịch sử
+  burst(selectedAv);const n=$('newName').value.trim().slice(0,30);if(n)me.dn=n;me.avatar=selectedAv;
+  jset('vibe_cosmic_user',me);syncMe();
+  api({action:'profile',dn:me.dn||'',av:me.avatar}).catch(()=>{});changePage('inbox');
+}
+function logout(){localStorage.removeItem('vibe_cosmic_user');localStorage.removeItem('vibe_pin');location.reload()}
 const AVS=['🤵','🎅','🤶','🧑‍🎄','⛄','🦌','🎄','🎁','🔔','⭐','❄️','🍪','😎','🦁','🐉','🐱','👽','🤖','💎','🦊','🐼','🐯','🐨','🐸','🐵','🦄','🐧','🦉','🐙','🦋','🐢','👻','💀','🥷','👑','🚀'];
 function buildAv(id){const g=$(id);AVS.forEach(a=>{const d=document.createElement('div');d.className='avp';d.textContent=a;d.onclick=()=>setAv(a);g.appendChild(d)})}
 function setAv(a){selectedAv=a;document.querySelectorAll('.avp').forEach(d=>d.classList.toggle('sel',d.textContent===a));const pv=$('avPrev');if(pv)pv.textContent=a}
@@ -683,14 +777,16 @@ async function loadInbox(){
   jset('vibe_inbox',data);renderInbox(data);
   // Sau 20h: nhắc 1 lần/ngày nếu có chuỗi lửa sắp mất
   const nowD=new Date(),dk=nowD.toDateString();
+  for(const c of data){if(c.rest&&c.name!==me.name&&FW['r_'+c.name]!==dk){FW['r_'+c.name]=dk;jset('vibe_fw',FW);showInfo(`💔 Chuỗi 🔥${c.rest} ngày đã mất`,'💔',`Vào chat với ${dname(c.name)} để khôi phục (tối đa 2 lần/tuần).`);break}}
   if(nowD.getHours()>=20)for(const c of data){if(c.risk&&c.fire&&c.name!==me.name&&FW[c.name]!==dk){FW[c.name]=dk;jset('vibe_fw',FW);showInfo(`⏳ Sắp mất chuỗi 🔥${c.fire}`,'🔥',`Nhắn cho ${c.name} hôm nay để giữ lửa nhé!`);break}}
 }
 function renderInbox(data){
   inboxData=data;const q=$('q').value.trim().toLowerCase(),seen=SEEN;
-  const list=data.filter(c=>c.name!==me.name&&c.lastMsg&&String(c.name).toLowerCase().includes(q));
+  data.forEach(c=>{NAMES[c.name]=c.dn||c.name});
+  const list=data.filter(c=>c.name!==me.name&&c.lastMsg&&String(dname(c.name)+' '+c.name).toLowerCase().includes(q));
   const sig=JSON.stringify([list,seen,q]);if(sig===inboxSig)return;inboxSig=sig;
   refreshTab();
-  $('inboxList').innerHTML=list.length?list.map(c=>`<div class="ib" data-name="${esc(c.name)}" data-av="${esc(c.avatar||'')}"><div class="av">${esc(c.avatar||'👤')}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>${esc(c.name)}${c.fire?`<span class="fire sm f${fireTier(c.fire)}${c.risk?' risk':''}">🔥${c.fire}${c.risk?'⏳':''}</span>`:''}</b><span style="font-size:10px;color:#888;flex:none">${esc(fmtTime(c.lastTs))}</span></div><p class="lm${c.lastMsg!==seen[c.name]?' un':''}" style="font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pretty(c.lastMsg))}</p></div>${c.lastMsg!==seen[c.name]?'<span class="dot"></span>':''}</div>`).join(''):`<div class="empty"><div class="logo bob" style="width:60px;height:60px;margin-bottom:10px">${LOGO}</div><br>Chưa có cuộc trò chuyện nào.<br>Bấm ➕ để nhắn tin mới 🎁</div>`;
+  $('inboxList').innerHTML=list.length?list.map(c=>`<div class="ib" data-name="${esc(c.name)}" data-av="${esc(c.avatar||'')}"><div class="av">${esc(c.avatar||'👤')}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>${esc(dname(c.name))}${c.fire?`<span class="fire sm f${fireTier(c.fire)}${c.risk?' risk':''}">🔥${c.fire}${c.risk?'⏳':''}</span>`:''}${c.rest?`<span class="fire sm risk" title="Có thể khôi phục chuỗi ${c.rest} ngày">💔</span>`:''}</b><span style="font-size:10px;color:#888;flex:none">${esc(fmtTime(c.lastTs))}</span></div><p class="lm${c.lastMsg!==seen[c.name]?' un':''}" style="font-size:12px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pretty(c.lastMsg))}</p></div>${c.lastMsg!==seen[c.name]?'<span class="dot"></span>':''}</div>`).join(''):`<div class="empty"><div class="logo bob" style="width:60px;height:60px;margin-bottom:10px">${LOGO}</div><br>Chưa có cuộc trò chuyện nào.<br>Bấm ➕ để nhắn tin mới 🎁</div>`;
 }
 
 /* ---- Chat ---- */
@@ -705,7 +801,7 @@ function toBottom(){const b=$('chatBox');b.scrollTo({top:b.scrollHeight,behavior
 
 function openChat(name,av){
   peer={name,av,synced:false,ver:'',seen:0,readSent:0};peerOn=null;showNet();msgs=jget(ck(),[]);pending=[];shown=[];unread=0;updUnread();
-  $('chatBox').innerHTML='';$('peerName').textContent=name;$('peerAv').textContent=av||'👤';$('fire').hidden=true;$('fireBar').style.display='none';
+  $('chatBox').innerHTML='';$('peerName').textContent=dname(name);$('peerAv').textContent=av||'👤';$('fire').hidden=true;$('fireBar').style.display='none';replyTo=null;showReply();
   changePage('chat');renderChat();
   boostUntil=Date.now()+10000;
   startLoop(syncMsgs,1500,4000);beat();           // 0.4s khi đang sôi nổi, 1.2s khi yên
@@ -713,7 +809,7 @@ function openChat(name,av){
 let failN=0;
 /* Báo cho người kia biết mình đã xem (chỉ khi đang mở tab và có tin mới từ họ) */
 function markRead(list){
-  if(!inChat||document.hidden||!peer)return;
+  if(!inChat||document.hidden||!peer||LOCKED)return;   // đang khóa PIN thì chưa báo "đã xem"
   let t=0;for(const m of list)if(!isMine(m))t=Math.max(t,Number(m.ts)||0);
   const p=peer;
   if(t>p.readSent){p.readSent=t;api({action:'read',user:me.name,peer:p.name}).catch(()=>{p.readSent=0})}
@@ -776,17 +872,31 @@ window.testFire=c=>milestone(c||5,'bạn thử');   // xem thử: mở Console c
 function applySt(st){
   if(!peer)return;
   const prev=peer.st;peer.st=st;
-  const f=$('fire'),bar=$('fireBar'),n=peer.name;let msg='';
+  const f=$('fire'),bar=$('fireBar'),n=dname(peer.name);let msg='';
   if(st.c>0){f.hidden=false;f.className='fire f'+fireTier(st.c)+(st.risk?' risk':'');f.textContent='🔥 '+st.c+(st.risk?' ⏳':'');f.title=st.risk?'Chuỗi sắp mất: hai bạn cần nhắn tin trong hôm nay':'Chuỗi lửa: '+st.c+' ngày liên tiếp'}
   else f.hidden=true;
   if(st.risk)msg=st.me?`⏳ Chuỗi 🔥${st.c} ngày sắp mất — đang chờ ${n} nhắn hôm nay`:`⏳ Chuỗi 🔥${st.c} ngày sắp mất — nhắn tin hôm nay để giữ lửa!`;
   else if(st.c===0&&st.me&&!st.peer)msg=`🔥 Chờ ${n} nhắn lại hôm nay để bắt đầu chuỗi lửa`;
   else if(st.c===0&&!st.me&&st.peer)msg=`🔥 ${n} đã nhắn — nhắn lại hôm nay để bắt đầu chuỗi lửa!`;
-  bar.textContent=msg;bar.style.display=msg?'block':'none';
+  const rs=st.rs;
+  if(rs){   // chuỗi vừa mất: hiện nút khôi phục (2 lượt/tuần)
+    const m2=rs.mode==='A'?`💔 Chuỗi 🔥${rs.n} ngày đã mất.`:`💔 Chuỗi cũ 🔥${rs.n} ngày bị gián đoạn.`;
+    bar.innerHTML=esc(m2)+(rs.left>0?` <button class="fbtn" onclick="restoreFire()">Khôi phục (còn ${rs.left}/2 lượt tuần này)</button>`:' Hết 2 lượt khôi phục tuần này.');bar.style.display='block';
+  }else{bar.textContent=msg;bar.style.display=msg?'block':'none'}
   if(prev&&st.done&&st.c>0&&(!prev.done||st.c>prev.c)){   // vừa hoàn thành ngày hôm nay
     if(FIRE_MILESTONES.includes(st.c))milestone(st.c,n);
     else{burst('🔥');showInfo(`🔥 Chuỗi lửa ${st.c} ngày!`,'🔥','Hai bạn đã nhắn cho nhau hôm nay — giữ lửa nhé!')}
   }
+}
+async function restoreFire(){
+  if(!peer)return;
+  if(scriptV!==null&&scriptV<10)return showErr('Script Google cần bản v10 để khôi phục chuỗi. Dán Code.gs mới → chạy setup → Triển khai Phiên bản mới.',9000);
+  try{
+    const d=await api({action:'restore',peer:peer.name},12000);
+    if(!d.ok)return showErr(d.msg||'Không khôi phục được',7000);
+    applySt(d.st);burst('🔥');wake();
+    showInfo('🔥 Đã khôi phục chuỗi','🔥',`Chuỗi ${d.st.c} ngày được nối lại. Nhắn tin hôm nay để giữ lửa nhé!`);
+  }catch{showErr('Không kết nối được, thử lại nhé')}
 }
 /* Gộp tin từ server vào danh sách đang có (giữ nguyên thứ tự, chỉ thêm tin mới + cập nhật cảm xúc) */
 function mergeMsgs(list){
@@ -826,6 +936,24 @@ async function syncMsgs(){
     if(document.hidden||!nearBottom()){unread+=fr.length;updUnread()}
   }
 }
+/* ---- Trả lời tin nhắn ---- */
+let replyTo=null;
+function getQ(m){if(!m||!m.q)return null;if(typeof m.q==='object')return m.q;try{return JSON.parse(m.q)}catch{return null}}
+function quoteHtml(q){return q&&q.ts?`<div class="quote" data-qts="${esc(q.ts)}"><b>${esc(q.f===me.name?'Bạn':dname(q.f))}</b><span>${esc(q.m)}</span></div>`:''}
+function startReply(ts){
+  closePop();const m=msgs.find(x=>String(x.ts)===String(ts));if(!m)return;
+  replyTo={ts:m.ts,f:m.from,m:String(pretty(m.message)).slice(0,80)};showReply();$('msgInput').focus();
+}
+function showReply(){
+  const b=$('replyBar');if(!replyTo){b.style.display='none';return}
+  $('rbName').textContent='Trả lời '+(replyTo.f===me.name?'chính mình':dname(replyTo.f));$('rbText').textContent=replyTo.m;b.style.display='flex';
+}
+function clearReply(){replyTo=null;showReply()}
+function jumpTo(ts){
+  const el=[...$('chatBox').children].find(x=>x.dataset.ts===String(ts));
+  if(!el)return showInfo('Tin gốc ở quá xa','↩','Tin nhắn đó chưa được tải về máy.');
+  el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1500);
+}
 /* ---- Cảm xúc (reaction) ---- */
 function parseR(m){if(!m||!m.r)return null;if(typeof m.r==='object')return m.r;try{return JSON.parse(m.r)}catch{return null}}
 function rxHtml(m){
@@ -859,7 +987,7 @@ async function react(ts,e){
   if(had!==e)burst(e);
   updateMeta();
   try{
-    await fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({action:'react',from:me.name,to:peer.name,ts:String(m.ts),emoji:e})});
+    await fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({action:'react',from:me.name,t:me.token,to:peer.name,ts:String(m.ts),emoji:e})});
     setNet(true);boostUntil=Date.now()+8000;wake();
   }catch{setNet(false);showErr('Không gửi được cảm xúc, kiểm tra mạng nhé')}
 }
@@ -888,8 +1016,8 @@ function updateMeta(){
 function rowEl(r,anim){
   const d=document.createElement('div'),m=String(r.m.message),isImg=IMG.test(m);
   d.className='row '+(r.me?'me':'other')+(anim?' new':'');
-  const big=!isImg&&EMO.test(m.trim());
-  d.innerHTML=`<div class="bw"><div class="bubble ${r.me?'b-me':'b-other'}${r.p?' pending':''}${big?' big':''}${isImg?' hasimg':''}">${isImg?(r.img||m.length>5?'<img class="pic" alt="📷">':'📷 Hình ảnh (script chưa hỗ trợ ảnh)'):esc(m)}</div></div><div class="rx"></div><div class="meta">${r.p?'🕓 đang gửi...':''}</div>`;
+  const qq=getQ(r.m),big=!isImg&&!qq&&EMO.test(m.trim());
+  d.innerHTML=`<div class="bw"><div class="bubble ${r.me?'b-me':'b-other'}${r.p?' pending':''}${big?' big':''}${isImg?' hasimg':''}">${quoteHtml(qq)}${isImg?(r.img||m.length>5?'<img class="pic" alt="📷">':'📷 Hình ảnh (script chưa hỗ trợ ảnh)'):esc(m)}</div></div><div class="rx"></div><div class="meta">${r.p?'🕓 đang gửi...':''}</div>`;
   const im=d.querySelector('img');if(im){if(r.img)im.src=r.img;else loadImg(im,encodeURIComponent(m.slice(5)))}
   if(r.p)d.dataset.p=1;
   if(r.m.ts)d.dataset.ts=r.m.ts;
@@ -899,7 +1027,7 @@ function rowEl(r,anim){
 function renderChat(){
   pending=pending.filter(x=>!msgs.some(m=>m.c===x.id)&&Date.now()-x.t0<120000);
   const n=msgs.length,rows=msgs.map((m,i)=>({k:i+'|'+m.from+'|'+(IMG.test(String(m.message))?'img':m.message),m,me:isMine(m)}))
-    .concat(pending.map((x,j)=>({k:(n+j)+'|'+me.name+'|'+(IMG.test(x.t)?'img':x.t),m:{message:x.t},me:true,p:1,img:x.img})));
+    .concat(pending.map((x,j)=>({k:(n+j)+'|'+me.name+'|'+(IMG.test(x.t)?'img':x.t),m:{message:x.t,q:x.q},me:true,p:1,img:x.img})));
   const keys=rows.map(r=>r.k),box=$('chatBox'),near=nearBottom(),st=box.scrollTop;
   const append=shown.length<=keys.length&&shown.every((k,i)=>k===keys[i]),start=append?shown.length:0;
   // tin "đang gửi" đã lên server: bỏ mờ, không vẽ lại (giờ gửi + nút cảm xúc được bổ sung trong updateMeta)
@@ -916,29 +1044,30 @@ function renderChat(){
 async function sendMsg(){
   const i=$('msgInput'),v=i.value.trim(),img=staged;
   if((!v&&!img)||!peer)return;
+  const q=replyTo;clearReply();
   i.value='';if(comp){i.blur();setTimeout(()=>i.focus(),0)}   // dọn luôn chữ đang gõ dở của bộ gõ
   clearStage();$('emojiPicker').style.display='none';
   if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().then(updNotifBtn);
   const b=$('btnSend');b.classList.remove('fly');void b.offsetWidth;b.classList.add('fly');
-  if(img&&!(await sendOne('[img]',img,i))){staged=img;$('stageImg').src=img;$('imgStage').style.display='flex';return}
-  if(v)await sendOne(v,null,i);
+  if(img&&!(await sendOne('[img]',img,i,v?null:q))){staged=img;$('stageImg').src=img;$('imgStage').style.display='flex';return}
+  if(v)await sendOne(v,null,i,q);
 }
-async function sendOne(text,img,i){
+async function sendOne(text,img,i,q){
   if(scriptV===null)await Promise.race([checkScript(),new Promise(r=>setTimeout(r,4000))]);
-  if(scriptV!==null&&scriptV<7){showErr('Script Google đang là bản CŨ nên chưa gửi ổn định được. Dán Code.gs mới (v7) → chạy setup → Triển khai Phiên bản mới.',14000);return false}
+  if(scriptV!==null&&scriptV<9){showErr('Script Google đang là bản CŨ nên chưa đăng nhập/gửi an toàn được. Dán Code.gs mới (v9) → chạy setup → Triển khai Phiên bản mới.',14000);return false}
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  pending.push({id,t:text,img,t0:Date.now()});renderChat();
+  pending.push({id,t:text,img,q,t0:Date.now()});renderChat();
   if(!img&&EMO.test(text))burst(text.match(EM1)[0]);
   if(!img&&XM.test(text)){sleigh();xmasBurst()}
   markSeen(peer.name,text);boostUntil=Date.now()+15000;
-  const body=JSON.stringify({action:'send',cid:id,from:me.name,to:peer.name,message:text,avatar:me.avatar,...(img?{image:img}:{})});
+  const body=JSON.stringify({action:'send',cid:id,from:me.name,t:me.token,to:peer.name,message:text,avatar:me.avatar,q:q||undefined,...(img?{image:img}:{})});
   let fail=null,sent=false;
   for(let a=0;a<3&&!sent;a++){   // lỗi mạng/server chậm: thử lại tối đa 3 lần, server tự bỏ tin trùng
     const c=new AbortController(),t=setTimeout(()=>c.abort(),img?60000:20000);
     try{
       const r=await fetch(API,{method:'POST',body,signal:c.signal}),txt=await r.text();let d=null;try{d=JSON.parse(txt)}catch{}
       if(d&&d.ok)sent=true;
-      else if(d&&d.ok===false){fail=d.msg||'Server từ chối tin nhắn';break}
+      else if(d&&d.ok===false){if(d.code==='auth')forceRelogin(d.msg);fail=d.msg||'Server từ chối tin nhắn';break}
       else fail=/authori|permission|quyền/i.test(txt)?'Script chưa được cấp quyền (chạy hàm setup rồi triển khai Phiên bản mới)':'Server trả về trang lỗi, kiểm tra đã triển khai Phiên bản mới chưa';
     }catch{fail=navigator.onLine?'Server không phản hồi (quá chậm hoặc Google đang giới hạn)':'Mất kết nối mạng'}
     finally{clearTimeout(t)}

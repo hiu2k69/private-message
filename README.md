@@ -46,6 +46,9 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 | 🙈 隐私通知 | Thông báo riêng tư | 可隐藏通知内容,锁屏更安全 / Có thể ẩn nội dung thông báo cho an toàn khi khóa màn hình |
 | 🌐 快速翻译 | Dịch nhanh | 非越南语消息一键翻译成越南语 / Tin không phải tiếng Việt có nút dịch sang tiếng Việt |
 | ⌨️ 输入法兼容 | Gõ tiếng Việt an toàn | 兼容 Vietkey / Unikey,回车发送不丢字 / Enter gửi tin không bị lỗi với Vietkey / Unikey |
+| ↩️ 回复消息 | Trả lời tin nhắn | 引用某条消息回复,点击引用可跳到原消息 / Trích dẫn một tin để trả lời, bấm vào trích dẫn để nhảy tới tin gốc |
+| 🔒 PIN 锁 | Khóa PIN | 4 位数字,离开应用超过 30 秒自动上锁 / Mã 4 số, tự khóa khi rời app quá 30 giây |
+| 🔐 安全登录 | Đăng nhập an toàn | 密码哈希存储 + 登录令牌 / Mật khẩu được băm + token đăng nhập |
 | 📱 PWA | Cài như app | 可添加到主屏幕全屏运行 / Thêm vào màn hình chính, chạy toàn màn hình |
 | 🎨 低调主题(默认) | Giao diện kín đáo (mặc định) | 类似 Zalo 的蓝白浅色界面,无动画特效,不显眼 / Giao diện sáng xanh trắng kiểu Zalo, không hiệu ứng, ít gây chú ý |
 | 🎄 圣诞主题(可选) | Giao diện Giáng sinh (tùy chọn) | 下雪、驯鹿雪橇、彩灯、铃铛、流星、圣诞倒计时 / Tuyết rơi, xe tuần lộc, dây đèn, chuông, sao băng, đếm ngược Giáng sinh |
@@ -58,6 +61,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 - 昨天已完成但今天还没完成时,火花进入"即将中断" ⏳ 状态。
 - 错过整整一天,火花归零,下次完成时从 🔥1 重新开始。
 - 图片算作消息;表情回应不算。
+- **恢复火花**:火花中断后 7 天内可以恢复,每周(周一至周日,越南时间)每对用户有 **2 次**恢复机会,任意一方点击聊天页里的"Khôi phục"按钮即可。恢复后当天双方再聊天,火花继续 +1。
 - 达到 **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 天** 会触发庆祝特效:屏幕中央大数字、表情雨,10 天起有烟花,20 天起有边缘光晕和圣诞彩带,100 天起屏幕会震动,365 天及以上的年度里程碑特效持续更久;火花徽章的颜色也会随等级变化。
 
 **Tiếng Việt**
@@ -66,6 +70,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 - Hôm qua đã hoàn thành mà hôm nay chưa đủ thì chuỗi vào trạng thái **sắp mất** ⏳.
 - Bỏ lỡ cả một ngày thì chuỗi về 0, lần hoàn thành tiếp theo bắt đầu lại từ 🔥1.
 - Ảnh được tính là tin nhắn; thả cảm xúc thì không.
+- **Khôi phục chuỗi:** chuỗi vừa mất có thể khôi phục trong vòng 7 ngày, mỗi tuần (thứ Hai đến Chủ nhật, giờ VN) mỗi cặp có **2 lượt**; một trong hai người bấm nút "Khôi phục" trong khung chat. Khôi phục xong, hôm nay cả hai nhắn là chuỗi tiếp tục +1.
 - Đạt mốc **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 ngày** sẽ có hiệu ứng ăn mừng: số lớn giữa màn hình, mưa emoji, từ 10 ngày có pháo hoa, từ 20 ngày có viền sáng và pháo giấy Giáng sinh, từ 100 ngày màn hình rung nhẹ, các mốc năm (365, 730, 1000) hiệu ứng kéo dài hơn; màu chip 🔥 đổi theo bậc.
 
 ---
@@ -75,7 +80,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 ```
 .
 ├── index.html            # 前端应用(全部界面与逻辑) / Ứng dụng giao diện (toàn bộ UI + logic)
-├── Code.gs               # 后端 Google Apps Script (v8) / Backend Google Apps Script (v8)
+├── Code.gs               # 后端 Google Apps Script (v9) / Backend Google Apps Script (v9)
 ├── manifest.webmanifest  # PWA 配置 / Cấu hình PWA
 ├── sw.js                 # Service Worker(离线界面 + 通知) / Service Worker (giao diện offline + thông báo)
 ├── icon-180.png          # iPhone 主屏幕图标 / Icon màn hình chính iPhone
@@ -87,8 +92,8 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 
 | 工作表 / Sheet | 用途 / Công dụng |
 |---|---|
-| `Users` | 用户名、密码、头像 / Tên đăng nhập, mật khẩu, avatar |
-| `Messages` | 消息(发送者、接收者、内容、头像、时间、表情回应、消息编号) / Tin nhắn (người gửi, người nhận, nội dung, avatar, thời gian, cảm xúc, mã tin) |
+| `Users` | 用户名、密码哈希、头像、显示名称 / Tên đăng nhập, mật khẩu (đã băm), avatar, tên hiển thị |
+| `Messages` | 消息(发送者、接收者、内容、头像、时间、表情回应、消息编号、被回复的消息) / Tin nhắn (người gửi, người nhận, nội dung, avatar, thời gian, cảm xúc, mã tin, tin được trả lời) |
 | `Reads` | 已读时间 / Thời điểm đã xem |
 | `Streaks` | 火花数据 / Dữ liệu chuỗi lửa |
 
@@ -177,7 +182,7 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
 ## 6. 使用说明 / Cách sử dụng
 
 **中文**
-- **登录 / 注册**:输入用户名和密码。如果用户名不存在,再点一次"确认"并选择头像,即可注册。
+- **登录 / 注册**:输入用户名和密码登录。用户名不存在时会提示"账号尚未创建",选择头像后点"注册"即可。密码错误不会创建新账号。
 - **开始聊天**:在列表页点 ➕,输入对方用户名。
 - **回车发送**:按 Enter 发送;输入越南语声调时,Enter 只用于确认文字。
 - **表情回应**:双击消息、右键、手机上长按,或点击悬停出现的 😊。
@@ -187,11 +192,14 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
   - 👁️ 显示姓名与内容
   - 🔕 关闭系统通知
 - **❄️ 按钮**:开关下雪和驯鹿雪橇特效。
+- **回复消息**:双击、右键或长按消息,在弹出的表情条里点 ↩。
+- **PIN 锁**:设置页点"Khóa PIN"设置 4 位数字;输错 5 次会锁定 30 秒。
+- **显示名称**:设置页可随时修改,登录用户名不变,历史记录不受影响。
 - **主题颜色**:在设置页选择。
 - **界面主题**:设置页可在"低调(默认)"与"圣诞"之间切换,切换后页面会自动重新加载。低调主题下火花只显示小徽章和小提示,不会有烟花等特效。
 
 **Tiếng Việt**
-- **Đăng nhập / đăng ký:** nhập tên đăng nhập và mật khẩu. Nếu tên chưa tồn tại, bấm "Xác nhận" lần nữa và chọn avatar để đăng ký.
+- **Đăng nhập / đăng ký:** nhập tên đăng nhập và mật khẩu. Nếu tên chưa tồn tại, app báo "Tài khoản chưa có", chọn avatar rồi bấm "ĐĂNG KÝ". Sai mật khẩu sẽ không tạo tài khoản mới.
 - **Bắt đầu chat:** ở danh sách bấm ➕ rồi nhập tên người muốn nhắn.
 - **Enter để gửi:** khi đang gõ dấu tiếng Việt, Enter chỉ để chốt chữ, chưa gửi.
 - **Thả cảm xúc:** nhấp đúp vào tin, chuột phải, nhấn giữ trên điện thoại, hoặc bấm 😊 hiện khi rê chuột.
@@ -201,6 +209,9 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
   - 👁️ Hiện tên và nội dung
   - 🔕 Tắt thông báo hệ thống
 - **Nút ❄️:** bật/tắt tuyết rơi và xe tuần lộc.
+- **Trả lời tin nhắn:** nhấp đúp, chuột phải hoặc nhấn giữ tin, rồi bấm ↩ trên thanh cảm xúc.
+- **Khóa PIN:** vào Cài đặt bấm "Khóa PIN" để đặt mã 4 số; nhập sai 5 lần sẽ bị khóa 30 giây.
+- **Tên hiển thị:** đổi tùy ý trong Cài đặt; tên đăng nhập giữ nguyên nên lịch sử không mất.
 - **Màu giao diện:** chọn trong Cài đặt.
 - **Kiểu giao diện:** trong Cài đặt có thể đổi giữa "Kín đáo" (mặc định) và "Giáng sinh", đổi xong trang tự tải lại. Ở giao diện Kín đáo chuỗi lửa chỉ hiện chip nhỏ và thông báo nhỏ, không có pháo hoa hay hiệu ứng nào.
 
@@ -209,17 +220,17 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
 ## 7. 已知限制 / Giới hạn đã biết
 
 **中文**
-- 🔐 **安全性**:密码以明文保存在 Google 表格中,服务器不验证请求者身份。**仅适合朋友之间的小范围使用**,请勿使用重要密码。
+- 🔐 **安全性**:密码经加盐哈希保存,登录后服务器签发 90 天有效的令牌并在每次请求时验证。但这仍是轻量方案:没有端到端加密,表格所有者可以看到全部消息和图片;**仅适合朋友之间的小范围使用**。
 - 🔔 **通知**:应用通过定期询问服务器获取新消息,退出应用或被系统挂起后无法收到通知。要做到真正的推送需要额外的推送服务器。
 - 📜 **历史消息**:每个会话只显示最近 100 条消息,更早的消息仍保存在表格中。
-- ✏️ **修改显示名称**:修改名称只在本机生效,不会同步历史记录,建议不要使用。
+- 🔒 **PIN 锁**只在本机生效,用于防止旁人随手查看,不是加密,也不能替代账号密码。
 - ⏱️ **配额**:Google Apps Script 有使用配额,用户很多时可能变慢或被限制。
 
 **Tiếng Việt**
-- 🔐 **Bảo mật:** mật khẩu lưu dạng chữ thường trong Google Sheet, server không xác thực người gọi. **Chỉ phù hợp nhóm bạn bè nhỏ**, đừng dùng mật khẩu quan trọng.
+- 🔐 **Bảo mật:** mật khẩu được băm (salt + SHA-256), đăng nhập xong server cấp token 90 ngày và kiểm tra ở mọi yêu cầu. Nhưng vẫn là giải pháp nhẹ: không mã hóa đầu cuối, chủ Google Sheet xem được toàn bộ tin nhắn và ảnh; **chỉ phù hợp nhóm bạn bè nhỏ**.
 - 🔔 **Thông báo:** app nhận tin bằng cách hỏi server định kỳ, nên khi thoát hẳn app hoặc hệ điều hành tạm dừng app sẽ không nhận được thông báo. Muốn có push thật cần thêm máy chủ gửi push.
 - 📜 **Lịch sử:** mỗi cuộc trò chuyện chỉ hiển thị 100 tin gần nhất; tin cũ hơn vẫn nằm trong Sheet.
-- ✏️ **Đổi tên hiển thị:** chỉ đổi trên máy bạn, không chuyển lịch sử cũ, nên tránh dùng.
+- 🔒 **Khóa PIN** chỉ có tác dụng trên máy này, để người khác không xem lén; nó không phải mã hóa và không thay thế mật khẩu tài khoản.
 - ⏱️ **Hạn mức:** Google Apps Script có hạn mức sử dụng, nhiều người dùng có thể bị chậm hoặc bị giới hạn.
 
 ---

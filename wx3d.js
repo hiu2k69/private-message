@@ -11,7 +11,7 @@ function start(){
   const gl=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
   gl.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
   const css=document.createElement('style');
-  css.textContent='#pageChat .header,#chatBox,#fireBar,#replyBar,#imgStage,#pageChat .chat-footer,#pageAuth .glass-card{position:relative;z-index:1}#chatBox{background:transparent!important}';
+  css.textContent='#pageAuth .glass-card{position:relative;z-index:1}';
   document.head.appendChild(css);
 
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
@@ -41,7 +41,7 @@ function start(){
   let mx=0,my=0;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
   const size=()=>{const h=cv.parentElement;if(!h||!h.clientWidth)return;gl.setSize(h.clientWidth,h.clientHeight,false);cam.aspect=h.clientWidth/h.clientHeight;cam.updateProjectionMatrix()};
-  const pages=[$('pageAuth'),$('pageChat')];
+  const pages=[$('pageAuth')];
   const attach=()=>{const h=pages.find(x=>x.classList.contains('active'));if(h&&cv.parentElement!==h){h.prepend(cv);size()}};
   const mo=new MutationObserver(attach);pages.forEach(x=>mo.observe(x,{attributes:true,attributeFilter:['class']}));
   addEventListener('resize',size);attach();

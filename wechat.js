@@ -51,6 +51,19 @@ const css=`
 #wxTabs button{flex:1;border:0;background:none;padding:7px 0;font-size:11px;color:#111;cursor:pointer}
 #wxTabs button b{display:block;font-size:21px;font-weight:400}
 #wxTabs button:first-child{color:#07c160}
+& #pageChat .header{background:#ededed;min-height:52px}
+& #pageChat .header>.ic{font-size:36px!important;line-height:24px;width:30px}
+& #pageChat .header b{font-size:17px}
+& #pageChat .net{font-size:10px}
+& #msgInput{font-size:17px;caret-color:#07c160}
+& .chat-footer>.ic:first-child{font-size:0!important;width:36px;height:36px;border:2px solid #111;border-radius:50%}
+& .chat-footer>.ic:first-child::after{content:"☺";font-size:27px;line-height:30px;color:#111}
+& #emojiPicker{position:static;border:0;border-top:1px solid #ddd;border-radius:0;box-shadow:none;background:#ededed;height:230px;overflow-y:auto;flex:none;animation:none}
+#wxPlus{display:none;grid-template-columns:repeat(4,1fr);gap:14px;padding:20px 18px calc(var(--safe-bottom) + 24px);background:#f7f7f7;border-top:1px solid #ddd}
+#wxPlus button{border:0;background:none;font-size:12px;color:#777;cursor:pointer}
+#wxPlus b{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:14px;background:#fff;font-size:27px}
+html.wx[data-skin] #rxPop{background:#4c4c4c;border:0;border-radius:8px}
+html.wx[data-skin] #rxPop .rp{color:#fff;border-color:#777}
 `;
 const st=document.createElement('style');
 st.textContent=css.replace(/&/g,H);
@@ -80,7 +93,19 @@ new MutationObserver(decorate).observe(box,{childList:true,subtree:true,attribut
 const btn=$('btnSend'),inp=$('msgInput'),has=()=>!!(inp.value.trim()||staged);
 let state;
 const upd=()=>{const g=has();if(g===state)return;state=g;btn.classList.toggle('go',g);btn.textContent=g?'Gửi':'+';btn.setAttribute('aria-label',g?'Gửi':'Gửi ảnh')};
-btn.addEventListener('click',()=>{if(!has())$('imgFile').click()},true);
+const em=$('emojiPicker'),plus=document.createElement('div'),file=$('imgFile');
+plus.id='wxPlus';$('pageChat').append(em,plus);
+const closePlus=()=>{plus.style.display='none'};
+[['🖼️','Ảnh',false],['📷','Chụp ảnh',true]].forEach(([i,t,cam])=>{
+  const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${i}</b>${t}`;
+  b.onclick=()=>{if(cam)file.setAttribute('capture','environment');else file.removeAttribute('capture');closePlus();file.click()};
+  plus.appendChild(b)});
+btn.addEventListener('click',()=>{if(has())return closePlus();em.style.display='none';inp.blur();plus.style.display=plus.style.display==='grid'?'none':'grid'},true);
+document.querySelector('.chat-footer>.ic').addEventListener('click',closePlus);
+inp.addEventListener('focus',()=>{closePlus();em.style.display='none'});
+box.addEventListener('pointerdown',()=>{closePlus();em.style.display='none'});
+$('pageChat').querySelector('.header>.ic').textContent='‹';
+$('pageChat').querySelector('.header>.ic').addEventListener('click',()=>{closePlus();em.style.display='none'});
 inp.addEventListener('input',upd);setInterval(upd,250);upd();
 
 addEventListener('load',()=>{

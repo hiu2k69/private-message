@@ -1,5 +1,6 @@
 /* VibeChat: chủ đề đón năm mới 2027. Nạp sau script chính, ngay trước </body> */
 (()=>{
+const init=()=>{
 // Lần đầu: tự chuyển sang giao diện lễ hội (vẫn đổi lại "Kín đáo" được trong Cài đặt)
 try{if(!localStorage.getItem('vibe_tet27')){localStorage.setItem('vibe_tet27','1');if(CALM){localStorage.setItem('vibe_skin','"xmas"');location.reload();return}}}catch{}
 
@@ -89,4 +90,8 @@ addEventListener('load',()=>{
   [...'Chào 2027 · VibeChat'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=i*.03+'s';$('welcomeTxt').appendChild(s)});
   setTimeout(()=>$('eye').textContent='🧧',1250);
 });
+};
+// Chờ trang đọc xong để script chính (nơi khai báo $) đã chạy
+const run=()=>typeof $==='function'?init():console.error('tet2027.js: không thấy script chính của VibeChat trong trang này');
+document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();
 })();

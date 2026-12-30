@@ -1,4 +1,4 @@
-# 💬🎄 VibeChat | AnhBaTalk
+# 💬🎆 VibeChat | AnhBaTalk
 
 **中文 / Tiếng Việt**
 
@@ -24,10 +24,10 @@
 ## 1. 产品简介 / Giới thiệu
 
 **中文**
-VibeChat 是一个单页网页聊天应用(纯 HTML / CSS / JavaScript),界面为圣诞节主题。用户无需注册邮箱,输入用户名和密码即可自动创建账号并开始聊天。消息存储在 Google 表格中,图片存储在 Google 云端硬盘中。
+VibeChat 是一个单页网页聊天应用(纯 HTML / CSS / JavaScript),现为 2027 新年主题,带元旦与丁未年春节倒计时。用户无需注册邮箱,输入用户名和密码即可创建账号并开始聊天。消息存储在 Google 表格中,图片存储在 Google 云端硬盘中。
 
 **Tiếng Việt**
-VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScript) với giao diện chủ đề Giáng sinh. Người dùng không cần đăng ký email: nhập tên đăng nhập và mật khẩu là tài khoản được tạo tự động và có thể nhắn tin ngay. Tin nhắn lưu trong Google Sheets, ảnh lưu trong Google Drive.
+VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScript) với chủ đề đón năm mới 2027, có đếm ngược Tết Dương và Tết Đinh Mùi. Người dùng không cần đăng ký email: nhập tên đăng nhập và mật khẩu để tạo tài khoản và nhắn tin ngay. Tin nhắn lưu trong Google Sheets, ảnh lưu trong Google Drive.
 
 ---
 
@@ -50,8 +50,9 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 | 🔒 PIN 锁 | Khóa PIN | 4 位数字,离开应用超过 30 秒自动上锁 / Mã 4 số, tự khóa khi rời app quá 30 giây |
 | 🔐 安全登录 | Đăng nhập an toàn | 密码哈希存储 + 登录令牌 / Mật khẩu được băm + token đăng nhập |
 | 📱 PWA | Cài như app | 可添加到主屏幕全屏运行 / Thêm vào màn hình chính, chạy toàn màn hình |
-| 🎨 低调主题(默认) | Giao diện kín đáo (mặc định) | 类似 Zalo 的蓝白浅色界面,无动画特效,不显眼 / Giao diện sáng xanh trắng kiểu Zalo, không hiệu ứng, ít gây chú ý |
-| 🎄 圣诞主题(可选) | Giao diện Giáng sinh (tùy chọn) | 下雪、驯鹿雪橇、彩灯、铃铛、流星、圣诞倒计时 / Tuyết rơi, xe tuần lộc, dây đèn, chuông, sao băng, đếm ngược Giáng sinh |
+| ⏳ 节日倒计时 | Đếm ngược | 元旦 (01/01/2027) 与春节 (06/02/2027),显示天、时、分、秒 / Tết Dương và Tết Đinh Mùi, hiện ngày, giờ, phút, giây |
+| 🧧 新年主题 | Giao diện Năm mới 2027 | 灯笼、落花、舞动的山羊队伍、烟花、流星 / Đèn lồng, hoa rơi, đoàn rước có dê, pháo hoa, sao băng |
+| 🎨 低调主题 | Giao diện kín đáo | 类似 Zalo 的蓝白浅色界面,无动画特效 / Giao diện sáng xanh trắng kiểu Zalo, không hiệu ứng |
 
 ### 🔥 火花规则 / Quy tắc chuỗi lửa
 
@@ -62,7 +63,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 - 错过整整一天,火花归零,下次完成时从 🔥1 重新开始。
 - 图片算作消息;表情回应不算。
 - **恢复火花**:火花中断后 7 天内可以恢复,每周(周一至周日,越南时间)每对用户有 **2 次**恢复机会,任意一方点击聊天页里的"Khôi phục"按钮即可。恢复后当天双方再聊天,火花继续 +1。
-- 达到 **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 天** 会触发庆祝特效:屏幕中央大数字、表情雨,10 天起有烟花,20 天起有边缘光晕和圣诞彩带,100 天起屏幕会震动,365 天及以上的年度里程碑特效持续更久;火花徽章的颜色也会随等级变化。
+- 达到 **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 天** 会触发庆祝特效:屏幕中央大数字、表情雨,10 天起有烟花,20 天起有边缘光晕和节日彩带,100 天起屏幕会震动,365 天及以上的年度里程碑特效持续更久;火花徽章的颜色也会随等级变化。
 
 **Tiếng Việt**
 - Một ngày (giờ Việt Nam) chỉ được tính khi **cả hai cùng nhắn ít nhất 1 tin**.
@@ -71,7 +72,7 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 - Bỏ lỡ cả một ngày thì chuỗi về 0, lần hoàn thành tiếp theo bắt đầu lại từ 🔥1.
 - Ảnh được tính là tin nhắn; thả cảm xúc thì không.
 - **Khôi phục chuỗi:** chuỗi vừa mất có thể khôi phục trong vòng 7 ngày, mỗi tuần (thứ Hai đến Chủ nhật, giờ VN) mỗi cặp có **2 lượt**; một trong hai người bấm nút "Khôi phục" trong khung chat. Khôi phục xong, hôm nay cả hai nhắn là chuỗi tiếp tục +1.
-- Đạt mốc **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 ngày** sẽ có hiệu ứng ăn mừng: số lớn giữa màn hình, mưa emoji, từ 10 ngày có pháo hoa, từ 20 ngày có viền sáng và pháo giấy Giáng sinh, từ 100 ngày màn hình rung nhẹ, các mốc năm (365, 730, 1000) hiệu ứng kéo dài hơn; màu chip 🔥 đổi theo bậc.
+- Đạt mốc **5 / 10 / 20 / 30 / 50 / 75 / 100 / 150 / 200 / 250 / 300 / 365 / 500 / 730 / 1000 ngày** sẽ có hiệu ứng ăn mừng: số lớn giữa màn hình, mưa emoji, từ 10 ngày có pháo hoa, từ 20 ngày có viền sáng và pháo giấy lễ hội, từ 100 ngày màn hình rung nhẹ, các mốc năm (365, 730, 1000) hiệu ứng kéo dài hơn; màu chip 🔥 đổi theo bậc.
 
 ---
 
@@ -80,7 +81,8 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 ```
 .
 ├── index.html            # 前端应用(全部界面与逻辑) / Ứng dụng giao diện (toàn bộ UI + logic)
-├── Code.gs               # 后端 Google Apps Script (v9) / Backend Google Apps Script (v9)
+├── tet2027.js            # 新年主题与倒计时 / Chủ đề năm mới + đếm ngược
+├── Code.gs               # 后端 Google Apps Script (v10) / Backend Google Apps Script (v10)
 ├── manifest.webmanifest  # PWA 配置 / Cấu hình PWA
 ├── sw.js                 # Service Worker(离线界面 + 通知) / Service Worker (giao diện offline + thông báo)
 ├── icon-180.png          # iPhone 主屏幕图标 / Icon màn hình chính iPhone
@@ -126,22 +128,34 @@ VibeChat là ứng dụng nhắn tin một trang (thuần HTML / CSS / JavaScrip
 ### 第二步:填写后端地址 / Bước 2: Điền địa chỉ backend
 
 **中文**
-打开 `index.html`,找到文件开头 `<script>` 中的这一行,换成你自己的 URL:
+打开 `index.html`,在主 `<script>` 开头找到这一行,换成你自己的 URL:
 
 **Tiếng Việt**
-Mở `index.html`, tìm dòng này ở đầu thẻ `<script>` và thay bằng URL của bạn:
+Mở `index.html`, tìm dòng này ở đầu thẻ `<script>` chính và thay bằng URL của bạn:
 
 ```js
 const API="https://script.google.com/macros/s/XXXXXXXX/exec";
 ```
 
-### 第三步:部署前端 / Bước 3: Triển khai frontend
+### 第三步:启用新年主题 / Bước 3: Bật chủ đề năm mới
 
 **中文**
-把所有文件(见"文件结构")放在**同一个文件夹**,上传到任意支持 **HTTPS** 的静态托管,例如 GitHub Pages、Netlify、Cloudflare Pages。用文件方式直接打开(`file://`)将无法使用 PWA 和通知功能。
+在 `index.html` 的 `</body>` 正上方添加:
 
 **Tiếng Việt**
-Đặt tất cả tệp (xem "Cấu trúc tệp") vào **cùng một thư mục**, rồi đưa lên dịch vụ hosting tĩnh có **HTTPS** như GitHub Pages, Netlify, Cloudflare Pages. Mở trực tiếp bằng `file://` sẽ không dùng được PWA và thông báo.
+Thêm dòng sau ngay phía trên `</body>` trong `index.html`:
+
+```html
+<script src="tet2027.js"></script>
+```
+
+### 第四步:部署前端 / Bước 4: Triển khai frontend
+
+**中文**
+把前端文件放在**同一个文件夹**,上传到任意支持 **HTTPS** 的静态托管,例如 GitHub Pages、Netlify、Cloudflare Pages。用文件方式直接打开(`file://`)将无法使用 PWA 和通知功能。如果 `sw.js` 里有缓存文件清单,请把 `tet2027.js` 加进去。
+
+**Tiếng Việt**
+Đặt các tệp giao diện vào **cùng một thư mục**, rồi đưa lên dịch vụ hosting tĩnh có **HTTPS** như GitHub Pages, Netlify, Cloudflare Pages. Mở trực tiếp bằng `file://` sẽ không dùng được PWA và thông báo. Nếu `sw.js` có danh sách tệp cần lưu đệm, hãy thêm `tet2027.js` vào đó.
 
 ### 更新后端时 / Khi cập nhật backend
 
@@ -158,13 +172,13 @@ Mỗi lần sửa `Code.gs` phải: **Triển khai → Quản lý bản triển 
 ### iPhone
 
 **中文**
-1. 用 **Safari** 打开应用链接(其他浏览器没有此功能)。
+1. 用 **Safari** 打开应用链接。
 2. 点击 **分享** 按钮 → **添加到主屏幕** → **添加**。
 3. 从主屏幕图标打开,应用将全屏运行。
 4. 如需通知(iOS 16.4 及以上):必须从主屏幕图标打开,进入 **设置** 点击 **🔔 Bật thông báo** 并选择允许。
 
 **Tiếng Việt**
-1. Mở link bằng **Safari** (trình duyệt khác không có nút này).
+1. Mở link bằng **Safari**.
 2. Bấm **Chia sẻ** → **Thêm vào Màn hình chính** → **Thêm**.
 3. Mở app từ icon trên màn hình chính, app chạy toàn màn hình.
 4. Muốn có thông báo (iOS 16.4 trở lên): phải mở từ icon màn hình chính, vào **Cài đặt** bấm **🔔 Bật thông báo** và chọn Cho phép.
@@ -191,12 +205,13 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
   - 🙈 隐藏内容(默认):通知只显示"Bạn có tin nhắn mới"
   - 👁️ 显示姓名与内容
   - 🔕 关闭系统通知
-- **❄️ 按钮**:开关下雪和驯鹿雪橇特效。
+- **倒计时**:显示在登录页和聊天列表页,两种主题都有。节日到来后显示祝福语,3 天后自动隐藏。新年主题下,若应用正开着,倒计时归零时会放烟花。
+- **🌸 按钮**:开关落花和节日队伍特效。
 - **回复消息**:双击、右键或长按消息,在弹出的表情条里点 ↩。
 - **PIN 锁**:设置页点"Khóa PIN"设置 4 位数字;输错 5 次会锁定 30 秒。
 - **显示名称**:设置页可随时修改,登录用户名不变,历史记录不受影响。
 - **主题颜色**:在设置页选择。
-- **界面主题**:设置页可在"低调(默认)"与"圣诞"之间切换,切换后页面会自动重新加载。低调主题下火花只显示小徽章和小提示,不会有烟花等特效。
+- **界面主题**:首次打开会自动切换到新年主题。之后可在设置页在"新年"与"低调"之间切换,页面会自动重新加载。
 
 **Tiếng Việt**
 - **Đăng nhập / đăng ký:** nhập tên đăng nhập và mật khẩu. Nếu tên chưa tồn tại, app báo "Tài khoản chưa có", chọn avatar rồi bấm "ĐĂNG KÝ". Sai mật khẩu sẽ không tạo tài khoản mới.
@@ -208,12 +223,13 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
   - 🙈 Ẩn nội dung (mặc định): thông báo chỉ hiện "Bạn có tin nhắn mới"
   - 👁️ Hiện tên và nội dung
   - 🔕 Tắt thông báo hệ thống
-- **Nút ❄️:** bật/tắt tuyết rơi và xe tuần lộc.
+- **Đếm ngược:** hiện ở màn đăng nhập và danh sách chat, có ở cả hai giao diện. Đến ngày lễ sẽ hiện lời chúc, sau 3 ngày tự ẩn. Ở giao diện Năm mới, nếu app đang mở lúc đồng hồ về 0 thì có pháo hoa.
+- **Nút 🌸:** bật/tắt hoa rơi và đoàn rước.
 - **Trả lời tin nhắn:** nhấp đúp, chuột phải hoặc nhấn giữ tin, rồi bấm ↩ trên thanh cảm xúc.
 - **Khóa PIN:** vào Cài đặt bấm "Khóa PIN" để đặt mã 4 số; nhập sai 5 lần sẽ bị khóa 30 giây.
 - **Tên hiển thị:** đổi tùy ý trong Cài đặt; tên đăng nhập giữ nguyên nên lịch sử không mất.
 - **Màu giao diện:** chọn trong Cài đặt.
-- **Kiểu giao diện:** trong Cài đặt có thể đổi giữa "Kín đáo" (mặc định) và "Giáng sinh", đổi xong trang tự tải lại. Ở giao diện Kín đáo chuỗi lửa chỉ hiện chip nhỏ và thông báo nhỏ, không có pháo hoa hay hiệu ứng nào.
+- **Kiểu giao diện:** lần mở đầu tiên app tự chuyển sang Năm mới. Sau đó có thể đổi giữa "Năm mới" và "Kín đáo" trong Cài đặt, trang tự tải lại.
 
 ---
 
@@ -225,6 +241,8 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
 - 📜 **历史消息**:每个会话只显示最近 100 条消息,更早的消息仍保存在表格中。
 - 🔒 **PIN 锁**只在本机生效,用于防止旁人随手查看,不是加密,也不能替代账号密码。
 - ⏱️ **配额**:Google Apps Script 有使用配额,用户很多时可能变慢或被限制。
+- 🎄 **残留的圣诞元素**:聊天中触发节日队伍的关键词仍是圣诞相关词(如 noel);浏览器标签图标仍带圣诞帽。
+- ⏳ **倒计时时间**:春节按越南时间计算,元旦按设备本地时间计算。
 
 **Tiếng Việt**
 - 🔐 **Bảo mật:** mật khẩu được băm (salt + SHA-256), đăng nhập xong server cấp token 90 ngày và kiểm tra ở mọi yêu cầu. Nhưng vẫn là giải pháp nhẹ: không mã hóa đầu cuối, chủ Google Sheet xem được toàn bộ tin nhắn và ảnh; **chỉ phù hợp nhóm bạn bè nhỏ**.
@@ -232,14 +250,16 @@ Mở link bằng Chrome, chọn **Cài đặt ứng dụng** hoặc **Thêm vào
 - 📜 **Lịch sử:** mỗi cuộc trò chuyện chỉ hiển thị 100 tin gần nhất; tin cũ hơn vẫn nằm trong Sheet.
 - 🔒 **Khóa PIN** chỉ có tác dụng trên máy này, để người khác không xem lén; nó không phải mã hóa và không thay thế mật khẩu tài khoản.
 - ⏱️ **Hạn mức:** Google Apps Script có hạn mức sử dụng, nhiều người dùng có thể bị chậm hoặc bị giới hạn.
+- 🎄 **Còn sót nét Giáng sinh:** từ khóa gọi đoàn rước khi chat vẫn là từ Giáng sinh (ví dụ noel); icon trên tab trình duyệt vẫn đội nón Noel.
+- ⏳ **Giờ đếm ngược:** Tết Âm tính theo giờ Việt Nam, Tết Dương tính theo giờ trên máy.
 
 ---
 
 ## 8. 常见问题 / Câu hỏi thường gặp
 
 **Q1. 提示"script 是旧版本" / Báo "Script Google đang là bản CŨ"**
-中文:按第 4 步重新部署,务必选择"新版本"。
-Tiếng Việt: Triển khai lại theo bước 4 và nhớ chọn "Phiên bản mới".
+中文:按第 4 节"更新后端时"重新部署,务必选择"新版本"。
+Tiếng Việt: Triển khai lại theo mục "Khi cập nhật backend" ở phần 4 và nhớ chọn "Phiên bản mới".
 
 **Q2. 发不出去消息 / Không gửi được tin nhắn**
 中文:应用会自动重试 3 次;仍失败时文字会退回输入框并显示原因。请检查网络,以及 Apps Script 是否已授权并重新部署。
@@ -254,12 +274,16 @@ Tiếng Việt: Kiểm tra đã chạy `setup` và cấp quyền Drive; nếu t�
 Tiếng Việt: iPhone phải thêm vào màn hình chính và mở từ icon, rồi bật thông báo trong Cài đặt; chế độ thông báo đừng để "tắt".
 
 **Q5. 页面卡顿 / App bị giật**
-中文:点击列表页的 ❄️ 关闭雪和驯鹿特效即可减轻负担。
-Tiếng Việt: Bấm ❄️ ở danh sách chat để tắt tuyết và tuần lộc cho nhẹ máy.
+中文:点击列表页的 🌸 关闭落花和队伍特效即可减轻负担。
+Tiếng Việt: Bấm 🌸 ở danh sách chat để tắt hoa rơi và đoàn rước cho nhẹ máy.
 
 **Q6. 越南语输入法(Vietkey/Unikey)出现错字 / Gõ tiếng Việt bị lỗi**
 中文:应用已处理回车发送问题。若输入法本身把重复字母(如 `nèee`)自动改掉,请在输入法设置中关闭"自动恢复/拼写检查"。
 Tiếng Việt: App đã xử lý lỗi Enter. Nếu chính bộ gõ tự sửa chữ lặp (ví dụ `nèee`), hãy tắt "tự khôi phục / kiểm tra chính tả" trong cài đặt bộ gõ.
+
+**Q7. 看不到新年主题 / Không thấy giao diện năm mới**
+中文:确认已添加第三步的那行代码,然后彻底关闭应用再打开。
+Tiếng Việt: Kiểm tra đã thêm dòng ở bước 3, rồi đóng hẳn app và mở lại.
 
 ---
 
@@ -272,4 +296,4 @@ Tiếng Việt: App đã xử lý lỗi Enter. Nếu chính bộ gõ tự sửa 
 
 ---
 
-**🎄 圣诞快乐!Giáng sinh an lành! 🎁**
+**🎆 新年快乐!Chúc mừng năm mới 2027! 🧧**

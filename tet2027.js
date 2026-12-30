@@ -66,6 +66,43 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 $('pageAuth').insertAdjacentHTML('afterbegin','<div class="cd"></div>');
 $('inboxList').insertAdjacentHTML('beforebegin','<div class="cd"></div>');
 
+/* Bố cục kiểu WeChat */
+const W='.app-shell:not(:has(#pageAuth.active))';
+document.head.insertAdjacentHTML('beforeend',`<style>
+#rail{display:none}
+html[data-skin=xmas] .av{border-radius:8px}
+html[data-skin=xmas] #chatBox{background:#ededed}
+html[data-skin=xmas] .bubble{border-radius:8px}
+html[data-skin=xmas] .b-me{background:#95ec69;color:#111}
+html[data-skin=xmas] .b-other{background:#fff}
+html[data-skin=xmas] .b-me .quote{background:#0000000f;border-left-color:#0006}
+@media(min-width:768px){
+.app-shell{max-width:1100px;border-radius:12px}
+${W} #rail{display:flex;position:absolute;left:0;top:0;bottom:0;width:64px;z-index:20;background:#2e2e2e;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
+#rail button{width:44px;height:44px;border:0;border-radius:10px;background:none;font-size:22px;cursor:pointer;color:#fff}
+#rail button:hover,#rail button.on{background:#ffffff24}
+#rail button:last-child{margin-top:auto}
+${W} #pageInbox{display:flex;left:64px;right:auto;width:320px;border-right:1px solid #8883;animation:none}
+${W} #pageChat,${W} #pageSettings{left:384px}
+${W} #myAv,${W} #pageInbox [onclick^=newChat],${W} #pageInbox [onclick^=logout],${W} #pageChat .header [onclick*=inbox]{display:none}
+${W} #pageInbox .cd{grid-template-columns:1fr}
+.app-shell:has(#pageInbox.active)::after{content:"💬 Chọn một cuộc trò chuyện để bắt đầu";position:absolute;left:384px;right:0;top:0;bottom:0;display:grid;place-items:center;color:#888;background:#8881}
+#inboxList .ib{margin:0;border-radius:0}
+#inboxList .ib.sel{background:#8882}
+}</style>`);
+const shell=document.querySelector('.app-shell');
+shell.insertAdjacentHTML('afterbegin','<nav id="rail"><button title="Hồ sơ"></button><button title="Tin nhắn">💬</button><button title="Chat mới">➕</button><button title="Cài đặt">⚙️</button><button title="Đăng xuất">⏻</button></nav>');
+const rb=[...$('rail').children];
+const mark=()=>{
+  const chat=$('pageChat').classList.contains('active'),set=$('pageSettings').classList.contains('active');
+  rb[0].textContent=me?me.avatar:'👤';rb[1].classList.toggle('on',!set);rb[3].classList.toggle('on',set);
+  document.querySelectorAll('#inboxList .ib').forEach(e=>e.classList.toggle('sel',chat&&!!peer&&e.dataset.name===peer.name));
+};
+rb[0].onclick=rb[3].onclick=()=>changePage('settings');
+rb[1].onclick=()=>changePage('inbox');rb[2].onclick=()=>newChat();rb[4].onclick=()=>{if(confirm('Đăng xuất?'))logout()};
+const cp=changePage;window.changePage=id=>{cp(id);mark()};
+new MutationObserver(mark).observe($('inboxList'),{childList:true});
+
 /* Đếm ngược: Tết Dương 2027 và Tết Đinh Mùi (06/02/2027, giờ Việt Nam) */
 const EV=[
   {id:'ny',at:new Date(2027,0,1).getTime(),name:'🎆 Tết Dương lịch 2027',date:'Thứ Sáu, 01/01',hi:'Chúc mừng năm mới 2027!'},
@@ -90,9 +127,10 @@ window.countdown=()=>{
 countdown();setInterval(countdown,1000);
 
 /* Trang trí Tết thay Giáng sinh */
-try{const k='vibe_theme_xmas',c=JSON.parse(localStorage.getItem(k));if(c&&!['#e11d48','#18181b','#2563eb','#059669','#7c3aed'].includes(c))localStorage.removeItem(k)}catch{}
+try{const k='vibe_theme_xmas',c=JSON.parse(localStorage.getItem(k));if(c&&!['#07c160','#e11d48','#2563eb','#18181b','#7c3aed'].includes(c))localStorage.removeItem(k)}catch{}
+try{if(!localStorage.getItem('vibe_wx')){localStorage.setItem('vibe_wx','1');localStorage.removeItem('vibe_theme_xmas')}}catch{}
 XMAS.splice(0,XMAS.length,'🎆','🧧','🌸','🌼','🏮','✨','🐐');
-THEMES.splice(0,THEMES.length,...(CALM?THEMES:['#e11d48','#18181b','#2563eb','#059669','#7c3aed']));
+THEMES.splice(0,THEMES.length,...(CALM?THEMES:['#07c160','#e11d48','#2563eb','#18181b','#7c3aed']));
 AVS.unshift('🐐','🧧','🏮','🌸');
 const fc=FL.getContext('2d');fc.clearRect(0,0,32,32);fc.fillText('🌸',16,17);
 window.sleigh=()=>{

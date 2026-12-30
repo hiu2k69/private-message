@@ -23,21 +23,44 @@ html[data-skin=zalo] .cdc{background:#f4f6fa;color:#081c36;border-color:#e4e8ec}
 html[data-skin=zalo] .cdn span{background:#fff}
 html[data-skin=zalo] .cdn b,html[data-skin=zalo] .cdc h3{color:var(--primary)}
 .logo .h,.logo .w,.logo .s{display:none}
-${T}{--bg:#0d0820;--border:#ffffff1c;--glass:#ffffff12}
-${T} .universe{background:radial-gradient(circle at 10% 0,#6d28d955,transparent 45%),radial-gradient(circle at 95% 20%,#ff4d8d40,transparent 40%),radial-gradient(circle at 50% 110%,#e8501c55,transparent 50%),#0d0820}
-${T} .app-shell{background:linear-gradient(170deg,#1b1040f2,#0d0820f5 55%,#2a0d22f2)}
-${T} .lights,${T} #pageInbox::after{display:none}
-${T} .header{background:#ffffff0a}
-${T} .input-box{border-radius:999px;background:#ffffff10}
-${T} .btn-glow{border-radius:999px;background:linear-gradient(110deg,#ffd978,#ff9b54);color:#2a0d12}
-${T} #btnNotif,${T} #btnNMode,${T} #btnSkin,${T} #btnPin{background:#ffffff14!important;color:#fff!important}
-${T} .glass-card{background:#1d1240e6;border:1px solid #ffc85755;box-shadow:0 20px 50px #0006}
-${T} .ib{margin:8px 12px;padding:13px;border:1px solid var(--border);border-radius:20px;background:#ffffff0a}
-${T} .bubble{border-radius:22px}
-${T} .b-me{background:linear-gradient(135deg,var(--primary),#ff9b54);color:#2a0d12;border-bottom-right-radius:6px}
-${T} .b-other{background:#ffffff17;border-bottom-left-radius:6px}
-${T} .chat-footer{margin:0 10px calc(var(--safe-bottom) + 8px);padding:8px 10px;border:1px solid var(--border);border-radius:999px;background:#1d1240e6}
-${T} #emojiPicker,${T} #rxPop,${T} #fab,${T} #toast,${T} .lock{background:#1d1240}`;
+${T}{--bg:#ffffff;--border:#ececef;--glass:#fff;color-scheme:light}
+${T} body{background:#f4f4f5;color:#18181b}
+${T} .lights,${T} .bell,${T} .universe,${T} #snow,${T} .shoot,${T} #pageInbox::after{display:none}
+${T} .app-shell,${T} .page,${T} .chat-scroll{background:#fff}
+${T} .app-shell{box-shadow:0 12px 40px #00000014}
+${T} .header{background:#fff;color:#18181b;border-bottom:1px solid var(--border);box-shadow:none}
+${T} .av,${T} .ib .av{background:#f4f4f5;border:0;box-shadow:none}
+${T} #xmasSub{color:#71717a!important}
+${T} .header .net{color:#15803d}${T} .header .net.gray{color:#71717a}${T} .header .net.off{color:#dc2626}
+${T} .cd{grid-template-columns:1fr 1fr;gap:8px}
+${T} .cdc,${T} .cdc.tet{background:#fafafa;color:#18181b;border:1px solid var(--border);border-radius:16px;padding:10px}
+${T} .cdc p{display:block;font-size:12px}${T} .cdc small{display:block;color:#71717a}
+${T} .cdn{gap:2px}${T} .cdn span{background:none;padding:0;color:#71717a}
+${T} .cdn b,${T} .cdc h3{color:var(--primary);font-size:20px}
+${T} .ib{padding:14px 18px;border-bottom:1px solid #f4f4f5}
+${T} .ib:hover{background:#fafafa}
+${T} .lm{color:#71717a}${T} .lm.un{color:#18181b;font-weight:600}
+${T} .input-box{background:#f4f4f5;color:#18181b;border:1px solid transparent;border-radius:12px}
+${T} .input-box:focus{background:#fff;border-color:var(--primary);box-shadow:none}
+${T} .btn-glow{background:var(--primary);color:#fff;border-radius:12px;box-shadow:none}
+${T} #btnNotif,${T} #btnNMode,${T} #btnSkin,${T} #btnPin{background:#f4f4f5!important;color:#18181b!important}
+${T} .glass-card{background:#fff;color:#18181b;border:1px solid var(--border);border-radius:20px}
+${T} .bubble{border-radius:18px;color:#18181b;box-shadow:none}
+${T} .b-me{background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+${T} .b-other{background:#f4f4f5;border:0;border-bottom-left-radius:6px}
+${T} .bubble.big{background:none}
+${T} .meta,${T} .empty,${T} .replybar div div{color:#71717a}
+${T} .quote{background:#0000000d}${T} .b-me .quote{background:#ffffff26;border-left-color:#fff}
+${T} .chat-footer,${T} .stage,${T} .replybar{background:#fff;border-top:1px solid var(--border)}
+${T} .tr-out{color:#3f3f46;background:#f4f4f5}
+${T} .firebar{background:#fff7ed;color:#9a3412}
+${T} #emojiPicker,${T} #rxPop,${T} #fab,${T} #toast,${T} .rc{background:#fff;color:#18181b;border-color:var(--border);box-shadow:0 6px 24px #0000001a}
+${T} #toast div div{color:#71717a!important}
+${T} .rc.mine{background:#f4f4f5;border-color:var(--primary)}
+${T} #loader{background:#fffffff2}
+${T} .lock{background:#18181b}
+${T} #splash .welcome-text{color:#18181b}
+${T} #splash .logo .b{fill:var(--primary)}`;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 
 $('pageAuth').insertAdjacentHTML('afterbegin','<div class="cd"></div>');
@@ -67,8 +90,9 @@ window.countdown=()=>{
 countdown();setInterval(countdown,1000);
 
 /* Trang trí Tết thay Giáng sinh */
+try{const k='vibe_theme_xmas',c=JSON.parse(localStorage.getItem(k));if(c&&!['#e11d48','#18181b','#2563eb','#059669','#7c3aed'].includes(c))localStorage.removeItem(k)}catch{}
 XMAS.splice(0,XMAS.length,'🎆','🧧','🌸','🌼','🏮','✨','🐐');
-THEMES.splice(0,THEMES.length,...(CALM?THEMES:['#ffc857','#ff6b6b','#ff8fc7','#4ee6c8','#a99bff']));
+THEMES.splice(0,THEMES.length,...(CALM?THEMES:['#e11d48','#18181b','#2563eb','#059669','#7c3aed']));
 AVS.unshift('🐐','🧧','🏮','🌸');
 const fc=FL.getContext('2d');fc.clearRect(0,0,32,32);fc.fillText('🌸',16,17);
 window.sleigh=()=>{
@@ -85,7 +109,7 @@ document.querySelector('.xm').textContent='Đón năm mới 2027, Tết Đinh M�
 $('snowBtn').textContent='🌸';$('loader').textContent='🏮 Đang kết nối...';$('eye').textContent='🎆';
 addEventListener('load',()=>{
   if(CALM)return;
-  document.querySelector('meta[name=theme-color]').content='#0d0820';
+  document.querySelector('meta[name=theme-color]').content='#ffffff';
   $('welcomeTxt').textContent='';
   [...'Chào 2027 · VibeChat'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=i*.03+'s';$('welcomeTxt').appendChild(s)});
   setTimeout(()=>$('eye').textContent='🧧',1250);
